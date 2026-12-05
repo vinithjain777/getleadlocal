@@ -107,21 +107,22 @@ export function AgencyHome() {
           <div className="gll-hero-copy">
             <p className="gll-eyebrow">Local businesses. Bigger possibilities.</p>
             <h1>
-              GET MORE CALLS <span>FROM LOCAL CUSTOMERS.</span>
+              GET MORE LOCAL CUSTOMERS. <span>BOOK MORE JOBS.</span>
             </h1>
             <p className="gll-intro">
-              We help people nearby find your business through local SEO and ads on Google and
-              Facebook. We build websites that make it easy to request a quote or book an appointment.
+              We help contractors and home service businesses grow with professional websites, local
+              SEO, digital advertising and automated lead follow-ups — all in one place.
             </p>
             <div className="gll-actions">
-              <CallButton />
-              <a className="gll-text-link" href="#services">
-                See how we help <ArrowUpRight size={16} aria-hidden="true" />
+              <a className="gll-button" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+                Book a Free Strategy Call <ArrowUpRight size={19} aria-hidden="true" />
               </a>
+              <Link className="gll-text-link" href="/pricing">
+                Explore Our Plans <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
             </div>
             <p className="gll-fine">
-              <Check size={15} aria-hidden="true" /> Free strategy call. Clear next steps. No
-              pressure.
+              <Check size={15} aria-hidden="true" /> Transparent monthly pricing. Built for local businesses. Personalized onboarding. Clear deliverables.
             </p>
           </div>
           <div

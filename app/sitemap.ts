@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/services",
+    "/pricing",
     "/services/google-ads",
     "/services/meta-ads",
     "/services/local-seo",
