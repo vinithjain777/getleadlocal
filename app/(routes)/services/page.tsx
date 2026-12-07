@@ -54,6 +54,14 @@ export default function ServicesPage() {
             >
               Compare lead generation services for your small business
             </Link>
+            <p className="mt-4"><Link href="/home-services-marketing-agency" className="font-semibold text-primary-700 underline">Explore marketing for home service businesses</Link></p>
+            <p className="mt-4"><Link href="/contractor-marketing-services" className="font-semibold text-primary-700 underline">Explore contractor marketing services</Link></p>
+            <p className="mt-4"><Link href="/electrician-lead-generation" className="font-semibold text-primary-700 underline">Electrician lead generation</Link></p>
+            <p className="mt-4"><Link href="/remodeling-lead-generation" className="font-semibold text-primary-700 underline">Remodeling lead generation</Link></p>
+            <p className="mt-4"><Link href="/cleaning-business-lead-generation" className="font-semibold text-primary-700 underline">Cleaning business lead generation</Link></p>
+            <p className="mt-4"><Link href="/painting-lead-generation" className="font-semibold text-primary-700 underline">Painting lead generation</Link></p>
+            <p className="mt-4"><Link href="/pest-control-lead-generation" className="font-semibold text-primary-700 underline">Pest control lead generation</Link></p>
+            <p className="mt-4"><Link href="/handyman-lead-generation" className="font-semibold text-primary-700 underline">Handyman lead generation</Link></p>
             <p className="mt-4">
               <Link href="/local-business-marketing-agency" className="font-semibold text-primary-700 underline underline-offset-4">
                 Get a local marketing plan for the towns you serve

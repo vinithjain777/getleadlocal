@@ -1,4 +1,5 @@
 import { GuideLinks } from "@/components/guide-links";
+import Link from "next/link";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/animations";
 import { ContactForm } from "@/components/contact-form";
 import { CALENDLY_URL } from "@/lib/constants";
@@ -156,6 +157,7 @@ export default function LocalSEOPage() {
               <p className="text-xl text-slate-600 mb-8 leading-relaxed">
                 Local SEO services for small businesses help nearby customers find the right number, the right service, and a reason to call. GetLeadLocal reviews your Google Business Profile and website, fixes unclear business details, and helps you see which searches bring enquiries.
               </p>
+              <p className="mb-6"><Link className="font-semibold underline" href="/seo-for-contractors">Explore SEO for contractors</Link></p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a href="#service-enquiry" className="btn-primary inline-flex gap-2">
                   Request help with local SEO <ArrowRight className="w-4 h-4" />

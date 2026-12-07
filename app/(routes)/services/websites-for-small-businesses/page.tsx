@@ -56,6 +56,7 @@ export default function WebsiteDevelopmentPage() {
           Our services
         </Link>
         <h1 className="my-6">Websites for Small Businesses That Run on Booked Jobs</h1>
+        <p className="mb-4"><Link className="font-semibold underline" href="/contractor-website-design">Explore contractor website design</Link></p>
         <p className="text-xl mb-7">
           Websites for small businesses should make requesting a quote easy. If customers have to phone just to find
           out whether you cover their town or offer the job they need, we can make that clear before
