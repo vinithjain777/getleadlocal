@@ -21,6 +21,52 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: 22,
+    title: "How to Grow a Cleaning Business With Recurring Customers",
+    category: "Cleaning Marketing",
+    author: "GetLeadLocal",
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+    description: "Plan your cleaning service area, quote process, and follow-up for recurring customers.",
+    slug: "how-to-grow-a-cleaning-business",
+    intro: "How to grow a cleaning business starts with the work your team can deliver consistently. Choose the properties, locations, and schedules that fit your staff before spending more on new enquiries.",
+    sections: [
+      { heading: "Review capacity and routes", paragraphs: ["List the days and neighborhoods your team already serves. Check whether additional recurring visits can fit without creating excessive travel or overloading staff."] },
+      { heading: "Explain your service", paragraphs: ["Describe the property types and cleaning frequency you offer. Make the contact process clear and confirm the scope with each customer before quoting."] },
+      { heading: "Prepare for a walkthrough", paragraphs: ["Ask about location, property size, frequency, access, and supplies. Your team can use the walkthrough to clarify expectations before preparing a proposal."] },
+      { heading: "Make local contact easy", paragraphs: ["Review your website and business listing for accurate hours, services, and phone number. A short form can collect the details your office needs to respond."] },
+      { heading: "Track recurring work", paragraphs: ["Record the enquiry source, walkthrough, proposal, and accepted schedule. Review staffing, travel, and customer retention as well as the cost of acquiring each contract."] },
+    ],
+    relatedLinks: [
+      { label: "Cleaning business lead generation", href: "/cleaning-business-lead-generation", description: "Discuss a marketing plan for the cleaning contracts your team can handle." },
+      { label: "Cleaning business SEO", href: "/cleaning-business-seo", description: "Review how local customers find your business." },
+    ],
+    conclusion: "Grow at a pace your team can support, with a clear quote process and regular review of the work you book.",
+  },
+  {
+    id: 23,
+    title: "How to Get Customers Without Paying for Leads",
+    category: "Local Business Marketing",
+    author: "GetLeadLocal",
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+    description: "Build a practical customer acquisition routine using local search, referrals, and follow-up.",
+    slug: "how-to-get-customers-without-paying-for-leads",
+    intro: "How to get customers without paying for leads starts with making it easy for the right people to find and contact your business. A consistent routine for local visibility, referrals, and follow-up takes staff time and can help you learn which enquiries fit.",
+    sections: [
+      { heading: "Make your services easy to find", paragraphs: ["Keep your website and business listing accurate. Explain the work you do, where you work, and how customers can reach the person who can help."] },
+      { heading: "Ask for a relevant introduction", paragraphs: ["After a completed job, let customers and trade partners know the specific work and locations you want more of. Give them a page they can share with someone who needs that service."] },
+      { heading: "Request honest feedback", paragraphs: ["Invite customers to share their experience without offering an incentive or filtering for positive reviews. Respond to feedback without publishing private customer details."] },
+      { heading: "Follow up on open estimates", paragraphs: ["Record the next contact date a customer agrees to and the question they need answered. Follow up with useful information rather than a generic message."] },
+      { heading: "Measure the jobs that result", paragraphs: ["Record enquiry sources, suitable requests, estimates, and booked jobs. Account for the time your team spends and compare results over a complete buying cycle."] },
+    ],
+    relatedLinks: [
+      { label: "Lead generation for small businesses", href: "/lead-generation-for-small-businesses", description: "Choose a first lead source and set a budget." },
+      { label: "Contractor marketing services", href: "/contractor-marketing-services", description: "Discuss a marketing plan for your service area." },
+    ],
+    conclusion: "Choose a few activities your team can sustain and track which ones lead to suitable customers.",
+  },
+  {
     id: 20,
     title: "How to Get Construction Clients for the Projects You Build",
     category: "Construction Marketing",

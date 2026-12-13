@@ -1,4 +1,5 @@
 import { REMAINING_SERVICE_PAGES } from "./remaining-service-pages";
+import { WEBSITE_ADVERTISING_PAGES } from "./website-advertising-pages";
 
 interface AgencySection {
   heading: string;
@@ -16,6 +17,7 @@ export interface LocalAgencyPage {
 }
 
 export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
+  ...WEBSITE_ADVERTISING_PAGES,
   ...REMAINING_SERVICE_PAGES,
   {
     slug: "painting-lead-generation",
@@ -87,7 +89,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
       { heading: "Define a suitable project", copy: "Tell us your service area, preferred project size, and whether you handle kitchens, bathrooms, or full renovations. Share when your estimator can visit and when the crew could start." },
       { heading: "Show relevant completed work", copy: "Use real photographs and project details you have permission to share. Explain what your team did and the decisions the homeowner made, without suggesting every project will have the same cost or timeline." },
       { heading: "Collect useful information", copy: "A request form can ask about the room, location, proposed work, and preferred contact method. Your team can discuss budget and schedule before deciding whether a site visit makes sense." },
-      { heading: "Choose how to reach customers", copy: "We can review local search pages or scope an advertising test for the service you want to grow. You approve the scope and budget before campaigns begin.", link: { href: "/home-services-marketing-agency", label: "Explore home services marketing" } },
+      { heading: "Choose how to reach customers", copy: "We can review local search pages or scope an advertising test for the service you want to grow. You approve the scope and budget before campaigns begin.", link: { href: "/google-ads-for-remodeling-companies", label: "Explore Google Ads for remodeling companies" } },
       { heading: "Follow the project to a decision", copy: "Keep the first conversation, site visit, proposal, and agreed follow-up date together. A homeowner may need time to compare scopes, so review campaigns after sufficient time for projects to close." },
       { heading: "Plan with your actual capacity", copy: "Share your website and examples of work you want more of. We will discuss the scope, expected response process, and fees before you commit.", link: { href: "/contact", label: "Talk about my remodeling business" } },
     ],

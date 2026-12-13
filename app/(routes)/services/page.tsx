@@ -5,6 +5,7 @@ import * as Icons from "lucide-react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { WEBSITE_ADVERTISING_PAGES } from "@/lib/website-advertising-pages";
 
 const description = "Website development, Google Ads, Meta Ads, and local SEO for service businesses. Explore websites with quote forms, booking, AI intake, and SMS follow-up.";
 export const metadata = {
@@ -77,6 +78,18 @@ export default function ServicesPage() {
             </p>
           </div>
         </FadeUp>
+
+        <section className="mb-16" aria-labelledby="industry-services">
+          <h2 id="industry-services" className="text-3xl font-bold mb-5">Website and advertising services by industry</h2>
+          <p className="mb-6">Choose your business and the service you want to discuss.</p>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {WEBSITE_ADVERTISING_PAGES.map((page) => (
+              <Link key={page.slug} href={`/${page.slug}`} className="rounded-xl border p-4 font-semibold underline underline-offset-4">
+                {page.title}
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Value Proposition */}
         <FadeUp delay={0.1}>
