@@ -21,6 +21,52 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: 20,
+    title: "How to Get Construction Clients for the Projects You Build",
+    category: "Construction Marketing",
+    author: "GetLeadLocal",
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+    description: "Plan construction outreach, qualify projects, and follow proposals through to a decision.",
+    slug: "how-to-get-construction-clients",
+    intro: "How to get construction clients starts with the projects your team can build and the time your estimator has available. Choose the project types and locations you want before deciding how to reach prospective customers.",
+    sections: [
+      { heading: "Choose your target projects", paragraphs: ["Review the scope, location, size, and timeline of recent projects. Decide which work you want to repeat and how many new estimates your team can prepare."] },
+      { heading: "Show relevant experience", paragraphs: ["With permission, use genuine photographs and descriptions of work your company completed. Explain your scope and give prospective clients a clear way to discuss their own project."] },
+      { heading: "Build local relationships", paragraphs: ["Reach out to relevant architects, property managers, and trade partners. Explain the project types and service areas that fit your team, then record any agreed follow-up."] },
+      { heading: "Qualify requests early", paragraphs: ["Ask about project location, scope, expected schedule, and the person making decisions. Your estimator can decide whether plans, a call, or a site visit are appropriate."] },
+      { heading: "Track proposals to a decision", paragraphs: ["Record the enquiry source, site visit, proposal date, agreed next step, and outcome. Construction decisions can take time, so compare sources after proposals have had a reasonable opportunity to close."] },
+    ],
+    relatedLinks: [
+      { label: "Construction marketing agency", href: "/construction-marketing-agency", description: "Discuss marketing for the projects your company wants." },
+      { label: "SEO for construction companies", href: "/seo-for-construction-companies", description: "Explore local search improvements for construction services." },
+    ],
+    conclusion: "Focus your outreach on suitable projects and give every proposal a clear owner and follow-up date.",
+  },
+  {
+    id: 21,
+    title: "How Much Does a Contractor Website Cost?",
+    category: "Contractor Websites",
+    author: "GetLeadLocal",
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+    description: "Compare contractor website pricing by scope, hosting, maintenance, and the way customers request quotes.",
+    slug: "how-much-does-a-contractor-website-cost",
+    intro: "How much a contractor website costs depends on the pages, features, content, and ongoing support your business needs. Ask for the initial work and recurring charges in writing before comparing proposals.",
+    sections: [
+      { heading: "Decide what customers need to do", paragraphs: ["A five-page site with a quote request form has a different scope from a site with customer accounts or complex scheduling. List your services and the information your office needs from an enquiry."] },
+      { heading: "Compare what is included", paragraphs: ["Ask whether the price covers design, mobile layout, content preparation, hosting, SSL, maintenance, forms, and basic on-page SEO. Confirm which images and business details you need to supply."] },
+      { heading: "Understand ongoing costs", paragraphs: ["Check monthly fees, third-party software or messaging charges, taxes, and the cost of work outside the agreed scope. Ask for the applicable setup, cancellation, and ownership terms before committing."] },
+      { heading: "Review the enquiry route", paragraphs: ["A website should make it easy for a customer to call or request a quote. Agree who receives each submission and how your team will test the form before launch."] },
+      { heading: "Compare a GetLeadLocal package", paragraphs: ["GetLeadLocal lists its Starter package at $297 per month in US dollars, including up to five core pages, hosting, SSL, maintenance, and forms. Applicable taxes and third-party charges are separate. Ask for a written proposal for your project."] },
+    ],
+    relatedLinks: [
+      { label: "Contractor website design", href: "/contractor-website-design", description: "Discuss a website and quote process for your business." },
+      { label: "Monthly pricing", href: "/pricing", description: "Review the package inclusions and cost disclosures." },
+    ],
+    conclusion: "Compare the complete scope and ongoing terms alongside the price, then test how an enquiry reaches your team.",
+  },
+  {
     id: 18,
     title: "How to Get Painting Contracts in Your Service Area",
     category: "Painting Marketing",

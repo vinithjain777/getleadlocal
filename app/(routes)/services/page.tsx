@@ -62,6 +62,14 @@ export default function ServicesPage() {
             <p className="mt-4"><Link href="/painting-lead-generation" className="font-semibold text-primary-700 underline">Painting lead generation</Link></p>
             <p className="mt-4"><Link href="/pest-control-lead-generation" className="font-semibold text-primary-700 underline">Pest control lead generation</Link></p>
             <p className="mt-4"><Link href="/handyman-lead-generation" className="font-semibold text-primary-700 underline">Handyman lead generation</Link></p>
+            <p className="mt-4"><Link href="/pressure-washing-lead-generation" className="font-semibold text-primary-700 underline">Pressure washing lead generation</Link></p>
+            <p className="mt-4"><Link href="/junk-removal-lead-generation" className="font-semibold text-primary-700 underline">Junk removal lead generation</Link></p>
+            <p className="mt-4"><Link href="/moving-company-lead-generation" className="font-semibold text-primary-700 underline">Moving company lead generation</Link></p>
+            <p className="mt-4"><Link href="/fencing-leads" className="font-semibold text-primary-700 underline">Fencing leads</Link></p>
+            <p className="mt-4"><Link href="/construction-marketing-agency" className="font-semibold text-primary-700 underline">Construction marketing</Link></p>
+            <p className="mt-4"><Link href="/google-ads-for-roofers" className="font-semibold text-primary-700 underline">Google Ads for roofers</Link></p>
+            <p className="mt-4"><Link href="/google-ads-for-landscapers" className="font-semibold text-primary-700 underline">Google Ads for landscapers</Link></p>
+            <p className="mt-4"><Link href="/facebook-ads-for-roofers" className="font-semibold text-primary-700 underline">Facebook ads for roofers</Link></p>
             <p className="mt-4">
               <Link href="/local-business-marketing-agency" className="font-semibold text-primary-700 underline underline-offset-4">
                 Get a local marketing plan for the towns you serve

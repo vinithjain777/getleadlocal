@@ -1,3 +1,5 @@
+import { REMAINING_SERVICE_PAGES } from "./remaining-service-pages";
+
 interface AgencySection {
   heading: string;
   copy: string;
@@ -14,6 +16,7 @@ export interface LocalAgencyPage {
 }
 
 export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
+  ...REMAINING_SERVICE_PAGES,
   {
     slug: "painting-lead-generation",
     title: "Painting Lead Generation for Local Painting Companies",
@@ -99,7 +102,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
       { heading: "Choose the properties you serve", copy: "Tell us whether you focus on homes, offices, move-out cleans, or another service. Set your service radius and the days your staff can take additional work." },
       { heading: "Explain what a customer can request", copy: "A homeowner may want a recurring visit while an office manager may need an after-hours walkthrough. Describe what you offer and confirm the scope before providing a quote." },
       { heading: "Make the first contact easy", copy: "A form can ask for the property type, location, desired frequency, and a contact number. Make it clear when your office will respond and who will arrange an estimate." },
-      { heading: "Select a local channel", copy: "We can review your local search presence or discuss an advertising test in the neighborhoods you serve. You approve the marketing scope and advertising budget.", link: { href: "/services/local-seo", label: "Explore local SEO" } },
+      { heading: "Select a local channel", copy: "We can review your local search presence or discuss an advertising test in the neighborhoods you serve. You approve the marketing scope and advertising budget.", link: { href: "/cleaning-business-seo", label: "Explore cleaning business SEO" } },
       { heading: "Compare contract outcomes", copy: "Record the source, property type, walkthrough, quote, and whether the customer books recurring visits. Compare recurring contract value and staffing needs as well as the cost of the enquiry." },
       { heading: "Discuss your next steps", copy: "Share your website and the work your team wants more of. We will discuss a practical plan, responsibilities, and fees before starting.", link: { href: "/contact", label: "Talk about my cleaning business" } },
     ],
@@ -173,7 +176,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     sections: [
       { heading: "Choose your project mix", copy: "Tell us whether your crews have space for recurring maintenance or larger installations. Include your minimum job size and service radius so the enquiry process can collect information your estimator needs." },
       { heading: "Show the work customers can request", copy: "Use photographs of completed work you have permission to share. Explain the services you provided, the site conditions, and what the customer can expect during an estimate." },
-      { heading: "Reach people searching locally", copy: "We can review the business listing and service pages customers see when searching for landscaping. Confirm the towns, hours, services, and contact details your business actually supports.", link: { href: "/services/local-seo", label: "Explore local SEO" } },
+      { heading: "Reach people searching locally", copy: "We can review the business listing and service pages customers see when searching for landscaping. Confirm the towns, hours, services, and contact details your business actually supports.", link: { href: "/landscaping-seo-company", label: "Explore landscaping SEO" } },
       { heading: "Make a site visit easy to arrange", copy: "A form can ask for the property location, project type, and preferred contact method. Your office can use those details to decide whether a site visit is the right next step." },
       { heading: "Track estimates through the season", copy: "Keep maintenance enquiries separate from installation estimates. Review the source, project value, site visit, and decision date so you can compare campaigns after prospects have had time to respond." },
       { heading: "Agree on the first project", copy: "Share your current website, the services you want to grow, and a few examples of recent work. We will discuss a practical scope, your budget, and who will respond to new requests.", link: { href: "/flooring-marketing-agency", label: "Explore marketing for flooring companies" } },
@@ -188,7 +191,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     sections: [
       { heading: "Pick the work your team wants", copy: "Choose the flooring materials, project sizes, and service area your installers can handle. Separate residential installations from commercial work because the people involved and buying timelines differ." },
       { heading: "Show what an estimate includes", copy: "Use real project examples to explain installation, removal, subfloor preparation, and other details customers ask about. Confirm the scope for each project rather than promising the same process for every floor." },
-      { heading: "Help local buyers find your services", copy: "We review service pages and your business listing for accurate details and clear contact options. If a showroom has staffed opening hours, include them so customers can plan a visit." },
+      { heading: "Help local buyers find your services", copy: "We review service pages and your business listing for accurate details and clear contact options. If a showroom has staffed opening hours, include them so customers can plan a visit.", link: { href: "/flooring-seo-company", label: "Explore flooring SEO" } },
       { heading: "Qualify the request", copy: "A residential form can ask about materials, approximate room size, and location. For commercial projects, include the facility type, expected work date, and how the estimator can request plans." },
       { heading: "Follow the opportunity to a decision", copy: "Track requests, measuring visits, quotes, and signed jobs. Compare marketing spend with signed projects after allowing time for the buyer to review their estimate.", link: { href: "/commercial-flooring-leads", label: "Explore commercial flooring enquiries" } },
       { heading: "Discuss a plan for your schedule", copy: "Bring your website, the towns you cover, and examples of projects you want more of. We will discuss which channel and quote process to work on first and provide a scope before starting.", link: { href: "/flooring-lead-generation-service", label: "Review flooring lead generation" } },
