@@ -5,7 +5,7 @@ import * as Icons from "lucide-react";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
-import { WEBSITE_ADVERTISING_PAGES } from "@/lib/website-advertising-pages";
+import { LOCAL_AGENCY_PAGES } from "@/lib/local-agency-pages";
 
 const description = "Website development, Google Ads, Meta Ads, and local SEO for service businesses. Explore websites with quote forms, booking, AI intake, and SMS follow-up.";
 export const metadata = {
@@ -36,9 +36,18 @@ export const metadata = {
   },
 };
 
+const groups = [
+  { label: "Website design", pattern: /website-design/, icon: Icons.PanelsTopLeft },
+  { label: "Google Ads", pattern: /^google-ads/, icon: Icons.MousePointerClick },
+  { label: "Facebook ads", pattern: /^facebook-ads/, icon: Icons.Megaphone },
+  { label: "Local SEO", pattern: /seo|google-business-profile/, icon: Icons.MapPin },
+  { label: "Lead generation", pattern: /lead-generation|leads$/, icon: Icons.Phone },
+  { label: "Marketing services", pattern: /marketing/, icon: Icons.Briefcase },
+];
+
 export default function ServicesPage() {
   return (
-    <main className="pt-24 md:pt-32 pb-12">
+    <div className="pt-24 md:pt-32 pb-12">
       <div className="container-max">
         {/* Header */}
         <FadeUp>
@@ -49,75 +58,14 @@ export default function ServicesPage() {
             <p className="text-xl text-slate-600">
               Website development, Google Ads, Meta Ads, and local SEO for businesses that rely on calls and booked jobs.
             </p>
-            <Link
-              className="mt-5 inline-block font-semibold text-primary-700 underline underline-offset-4"
-              href="/lead-generation-services-for-small-business"
-            >
-              Compare lead generation services for your small business
-            </Link>
-            <p className="mt-4"><Link href="/home-services-marketing-agency" className="font-semibold text-primary-700 underline">Explore marketing for home service businesses</Link></p>
-            <p className="mt-4"><Link href="/contractor-marketing-services" className="font-semibold text-primary-700 underline">Explore contractor marketing services</Link></p>
-            <p className="mt-4"><Link href="/electrician-lead-generation" className="font-semibold text-primary-700 underline">Electrician lead generation</Link></p>
-            <p className="mt-4"><Link href="/remodeling-lead-generation" className="font-semibold text-primary-700 underline">Remodeling lead generation</Link></p>
-            <p className="mt-4"><Link href="/cleaning-business-lead-generation" className="font-semibold text-primary-700 underline">Cleaning business lead generation</Link></p>
-            <p className="mt-4"><Link href="/painting-lead-generation" className="font-semibold text-primary-700 underline">Painting lead generation</Link></p>
-            <p className="mt-4"><Link href="/pest-control-lead-generation" className="font-semibold text-primary-700 underline">Pest control lead generation</Link></p>
-            <p className="mt-4"><Link href="/handyman-lead-generation" className="font-semibold text-primary-700 underline">Handyman lead generation</Link></p>
-            <p className="mt-4"><Link href="/pressure-washing-lead-generation" className="font-semibold text-primary-700 underline">Pressure washing lead generation</Link></p>
-            <p className="mt-4"><Link href="/junk-removal-lead-generation" className="font-semibold text-primary-700 underline">Junk removal lead generation</Link></p>
-            <p className="mt-4"><Link href="/moving-company-lead-generation" className="font-semibold text-primary-700 underline">Moving company lead generation</Link></p>
-            <p className="mt-4"><Link href="/fencing-leads" className="font-semibold text-primary-700 underline">Fencing leads</Link></p>
-            <p className="mt-4"><Link href="/construction-marketing-agency" className="font-semibold text-primary-700 underline">Construction marketing</Link></p>
-            <p className="mt-4"><Link href="/google-ads-for-roofers" className="font-semibold text-primary-700 underline">Google Ads for roofers</Link></p>
-            <p className="mt-4"><Link href="/google-ads-for-landscapers" className="font-semibold text-primary-700 underline">Google Ads for landscapers</Link></p>
-            <p className="mt-4"><Link href="/facebook-ads-for-roofers" className="font-semibold text-primary-700 underline">Facebook ads for roofers</Link></p>
-            <p className="mt-4">
-              <Link href="/local-business-marketing-agency" className="font-semibold text-primary-700 underline underline-offset-4">
-                Get a local marketing plan for the towns you serve
-              </Link>
-            </p>
-          </div>
-        </FadeUp>
-
-        <section className="mb-16" aria-labelledby="industry-services">
-          <h2 id="industry-services" className="text-3xl font-bold mb-5">Website and advertising services by industry</h2>
-          <p className="mb-6">Choose your business and the service you want to discuss.</p>
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {WEBSITE_ADVERTISING_PAGES.map((page) => (
-              <Link key={page.slug} href={`/${page.slug}`} className="rounded-xl border p-4 font-semibold underline underline-offset-4">
-                {page.title}
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* Value Proposition */}
-        <FadeUp delay={0.1}>
-          <div className="mb-16 bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-8 md:p-12">
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <div>
-                <div className="text-4xl font-bold text-primary-600 mb-2">ROI-Focused</div>
-                <p className="text-slate-700">
-                  Every dollar you invest should generate measurable results for your business
-                </p>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary-600 mb-2">Local Experts</div>
-                <p className="text-slate-700">
-                  We specialize exclusively in marketing for local service businesses
-                </p>
-              </div>
-              <div>
-                <div className="text-4xl font-bold text-primary-600 mb-2">Transparent</div>
-                <p className="text-slate-700">
-                  Full access to your campaigns, real-time reporting, and no hidden fees
-                </p>
-              </div>
+            <div className="flex flex-wrap justify-center items-center gap-6 mt-7">
+              <Link className="btn-primary" href="/contact">Discuss my business <Icons.ArrowUpRight size={18} /></Link>
+              <a className="font-bold underline underline-offset-4" href="#industry-services">Find my trade</a>
             </div>
           </div>
         </FadeUp>
 
-        {/* Services Grid */}
+        <h2 className="sr-only">Choose a marketing service</h2>
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {SERVICES.map((service) => {
             const IconComponent = (Icons[service.icon as keyof typeof Icons] || Icons.Zap) as LucideIcon;
@@ -158,6 +106,33 @@ export default function ServicesPage() {
             );
           })}
         </StaggerContainer>
+
+        <section className="mt-20 scroll-mt-28" id="industry-services" aria-labelledby="directory-title">
+          <h2 id="directory-title" className="text-4xl mb-4">Marketing services by trade</h2>
+          <p className="mb-6">Choose a service to see options for your business.</p>
+          <div className="grid md:grid-cols-2 gap-4 items-start">
+            {groups.map(({ label, pattern, icon: Icon }) => (
+              <details key={label} className="group rounded-xl bg-white border-2 border-current">
+                <summary className="flex cursor-pointer items-center p-5 gap-4 font-bold text-lg">
+                  <Icon aria-hidden size={22} />{label}
+                  <Icons.Plus aria-hidden className="ml-auto group-open:rotate-45" />
+                </summary>
+                <ul className="px-5 pb-4">
+                  {LOCAL_AGENCY_PAGES.filter(p => pattern.test(p.slug))
+                    .sort((a,b) => a.title.localeCompare(b.title, "en"))
+                    .map(p => (
+                      <li key={p.slug} className="border-t">
+                        <Link className="block py-3 hover:underline" href={"/" + p.slug}>{p.title}</Link>
+                      </li>
+                    ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+          <Link className="mt-6 inline-block font-semibold underline underline-offset-4" href="/lead-generation-services-for-small-business">
+            Compare lead generation services for small businesses
+          </Link>
+        </section>
 
         {/* Detailed Service Information */}
         <div className="mt-24 space-y-20">
@@ -434,6 +409,6 @@ export default function ServicesPage() {
           </div>
         </FadeUp>
       </div>
-    </main>
+    </div>
   );
 }

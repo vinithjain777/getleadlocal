@@ -105,13 +105,12 @@ export function AgencyHome() {
       <section className="gll-hero">
         <div className="gll-wrap gll-hero-grid">
           <div className="gll-hero-copy">
-            <p className="gll-eyebrow">Local businesses. Bigger possibilities.</p>
+            <p className="gll-eyebrow">Marketing for contractors & home services</p>
             <h1>
-              GET MORE LOCAL CUSTOMERS. <span>BOOK MORE JOBS.</span>
+              Get more local calls. <span>Book more jobs.</span>
             </h1>
             <p className="gll-intro">
-              We help contractors and home service businesses grow with professional websites, local
-              SEO, digital advertising and automated lead follow-ups — all in one place.
+              We build websites and manage local SEO, Google Ads and Facebook ads so nearby customers can find your business, call your team and request a quote.
             </p>
             <div className="gll-actions">
               <a className="gll-button" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
@@ -122,7 +121,7 @@ export function AgencyHome() {
               </Link>
             </div>
             <p className="gll-fine">
-              <Check size={15} aria-hidden="true" /> Transparent monthly pricing. Built for local businesses. Personalized onboarding. Clear deliverables.
+              <Check size={15} aria-hidden="true" /> Bring your service area and the jobs you want more of.
             </p>
           </div>
           <div
@@ -155,10 +154,10 @@ export function AgencyHome() {
               </div>
               <div className="gll-phone-body">
                 <span className="gll-micro">THE RIGHT BUSINESS. RIGHT NEARBY.</span>
-                <strong>Your local expert.</strong>
-                <p>Ready to help with the next job.</p>
+                <strong>Local plumber</strong>
+                <p>Repairs & installations</p>
                 <div className="gll-phone-cta">
-                  <Phone size={15} /> Let’s talk about your project
+                  <Phone size={15} /> Call for a quote
                 </div>
               </div>
             </div>
@@ -167,8 +166,8 @@ export function AgencyHome() {
                 <Check size={19} />
               </span>
               <div>
-                <strong>A new enquiry.</strong>
-                <small>A new opportunity.</small>
+                <strong>Quote requested</strong>
+                <small>Water heater installation</small>
               </div>
               <ArrowUpRight size={21} />
             </div>

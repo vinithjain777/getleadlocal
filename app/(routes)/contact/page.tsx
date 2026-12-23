@@ -1,14 +1,13 @@
+import { generateMetadata as buildMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import { FadeUp } from "@/components/animations";
 import Link from "next/link";
 
-export const metadata = {
-  title: "Contact Us",
-  description: "Get in touch with GetLeadLocal to discuss your lead generation needs.",
-  alternates: {
-    canonical: "https://getleadlocal.com/contact",
-  },
-};
+export const metadata = buildMetadata({
+  title: "Contact Our Local Marketing Team",
+  description: "Tell us what you do, where you work and which jobs you want to book. Discuss your website, local SEO or advertising with GetLeadLocal.",
+  url: "https://getleadlocal.com/contact",
+});
 
 export default function ContactPage() {
   return (

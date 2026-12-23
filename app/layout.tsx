@@ -24,17 +24,6 @@ export const metadata: Metadata = {
   },
   description:
     "Google Ads, Facebook/Instagram Ads, and Local SEO for plumbers, HVAC companies, roofers, and local service businesses. Get more calls and booked jobs.",
-  keywords: [
-    "google ads for plumbers",
-    "local seo for contractors",
-    "facebook ads for hvac",
-    "lead generation local business",
-    "google ads local service",
-    "contractor marketing",
-  ],
-  alternates: {
-    canonical: SITE_CONFIG.url,
-  },
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -85,7 +74,8 @@ const jsonLd = {
   url: SITE_CONFIG.url,
   description: SITE_CONFIG.description,
   areaServed: "US",
-  serviceType: ["Digital Marketing", "Lead Generation", "Google Ads", "Meta Ads", "Local SEO"],
+  "@id": SITE_CONFIG.url + "/#agency",
+  serviceType: ["Website Design", "Digital Marketing", "Lead Generation", "Google Ads", "Meta Ads", "Local SEO"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

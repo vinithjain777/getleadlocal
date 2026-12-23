@@ -1,14 +1,13 @@
+import { generateMetadata as buildMetadata } from "@/lib/seo";
 import { FadeUp } from "@/components/animations";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
 
-export const metadata = {
-  title: "About GetLeadLocal",
+export const metadata = buildMetadata({
+  title: "Our Approach to Local Business Marketing",
   description: "GetLeadLocal is a founder-led marketing agency focused on lead generation for local service businesses. Learn how we approach strategy, tracking, and communication.",
-  alternates: {
-    canonical: "https://getleadlocal.com/about",
-  },
-};
+  url: "https://getleadlocal.com/about",
+});
 
 const values = [
   {

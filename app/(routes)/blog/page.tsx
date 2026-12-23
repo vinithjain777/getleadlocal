@@ -1,3 +1,4 @@
+import { generateMetadata as buildMetadata } from "@/lib/seo";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/animations";
 import { VisualPanel } from "@/components/visual-panel";
 import { BLOG_POSTS } from "@/lib/blog-posts";
@@ -27,13 +28,11 @@ const CATEGORY_ICONS: Record<string, typeof Megaphone> = {
 
 const blogPosts = BLOG_POSTS;
 
-export const metadata = {
-  title: "Blog",
-  description: "Digital marketing insights and strategies for local service businesses.",
-  alternates: {
-    canonical: "https://getleadlocal.com/blog",
-  },
-};
+export const metadata = buildMetadata({
+  title: "Local Marketing Tips for Small Business Owners",
+  description: "Read practical guides to getting local leads, choosing ads, improving your website and turning customer inquiries into booked jobs.",
+  url: "https://getleadlocal.com/blog",
+});
 
 export default function BlogPage() {
   return (

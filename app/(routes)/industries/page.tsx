@@ -1,3 +1,4 @@
+import { generateMetadata as buildMetadata } from "@/lib/seo";
 import { INDUSTRIES } from "@/lib/constants";
 import { FadeUp, StaggerContainer, StaggerItem } from "@/components/animations";
 import * as Icons from "lucide-react";
@@ -6,13 +7,11 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
 
-export const metadata = {
-  title: "Industries",
-  description: "Digital marketing for local service businesses across multiple industries.",
-  alternates: {
-    canonical: "https://getleadlocal.com/industries",
-  },
-};
+export const metadata = buildMetadata({
+  title: "Marketing for Contractors and Home Service Businesses",
+  description: "Find marketing services for your trade, from plumbing and HVAC to roofing and landscaping. Explore ways to reach customers in your service area.",
+  url: "https://getleadlocal.com/industries",
+});
 
 export default function IndustriesPage() {
   return (

@@ -1,11 +1,12 @@
+import { generateMetadata as buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CALENDLY_URL } from "@/lib/constants";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Contractor Marketing Packages and Monthly Pricing",
   description: "Compare GetLeadLocal website, local SEO, and advertising packages for local service businesses.",
-  alternates: { canonical: "https://getleadlocal.com/pricing" },
-};
+  url: "https://getleadlocal.com/pricing",
+});
 
 const plans = [
   {
