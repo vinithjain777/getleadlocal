@@ -13,10 +13,15 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
     p.on("console", (m) => {
       if (m.type() === "error" && !m.text().includes("503")) errors.push(m.text().slice(0, 100));
     });
+    let tags = 0;
     let mock = false,
       sent = 0;
     await p.route("**/*", async (r) => {
       const u = new URL(r.request().url());
+      if (u.hostname === "www.clarity.ms" && u.pathname.startsWith("/tag/")) {
+        tags++;
+        return r.fulfill({ contentType: "application/javascript", body: "" });
+      }
       if (u.pathname === "/api/grow") {
         const body = r.request().postDataJSON();
         assert.equal(body.attribution.utm_source, "instagram");
@@ -55,9 +60,34 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
       assert(over <= 0, label + " overflow " + over);
     };
     const snap = async (name) =>
-      process.env.GROW_SCREENSHOTS === "1" && p.screenshot({ path: "docs/grow-" + name + ".png", fullPage: true });
+      process.env.GROW_SCREENSHOTS === "1" &&
+      p.screenshot({ path: "docs/grow-" + name + ".png", fullPage: true });
     const click = async (t) => p.getByRole("button", { name: t }).first().click();
+    const recorded = () =>
+      p.evaluate(() => Array.from(window.clarity?.q ?? [], (args) => Array.from(args)));
+    for (const flag of ["doNotTrack", "globalPrivacyControl"]) {
+      const privatePage = await b.newPage();
+      await privatePage.addInitScript(
+        (key) =>
+          Object.defineProperty(navigator, key, {
+            get: () => (key === "doNotTrack" ? "1" : true),
+          }),
+        flag
+      );
+      await privatePage.route("**/*", (route) =>
+        new URL(route.request().url()).origin === base
+          ? route.continue()
+          : route.fulfill({ body: "" })
+      );
+      await privatePage.goto(base + "/grow", { waitUntil: "networkidle" });
+      assert.equal(await privatePage.evaluate(() => typeof window.clarity), "undefined");
+      await privatePage.close();
+    }
+    await p.goto(base + "/grow", { waitUntil: "networkidle" });
+    assert.equal(tags, 1);
+    assert.deepEqual(await recorded(), [["event", "grow_page_view"]]);
     await p.goto(base + "/grow?utm_source=instagram&utm_medium=bio", { waitUntil: "networkidle" });
+    assert.equal(tags, 2);
     assert.equal(await p.title(), "Free Local Business Marketing Assessment | GetLeadLocal");
     assert.equal(
       await p.locator("[rel=canonical]").getAttribute("href"),
@@ -94,6 +124,7 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
     }
     await p.locator("form").waitFor();
     await check("form");
+    assert.equal(await p.locator('form[data-clarity-mask="true"]').count(), 1);
     await click(/Edit answers/);
     await click(/Continue/);
     await p.locator("form").waitFor();
@@ -125,6 +156,7 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
       if (w === 1366) await snap("results");
     }
     assert.equal(sent, 2);
+    assert.equal(await p.locator('.go-results[data-clarity-mask="true"]').count(), 1);
     assert.equal(await p.locator("iframe").count(), 0);
     await click(/Book My Free Strategy/);
     assert(
@@ -143,12 +175,27 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
     assert.equal(events.filter((x) => x === "assessment_completed").length, 1);
     assert(!events.includes("appointment_booked"));
     assert.equal(events.filter((x) => x === "generate_lead").length, 1);
+    assert.deepEqual(await recorded(), [
+      ["event", "grow_page_view"],
+      ["event", "assessment_started"],
+      ...Array.from({ length: 7 }, (_, i) => [
+        "event",
+        "assessment_step_" + (i + 1) + "_completed",
+      ]),
+      ["event", "assessment_completed"],
+      ["event", "lead_form_viewed"],
+      ["event", "assessment_results_viewed"],
+      ["event", "generate_lead"],
+      ["event", "booking_button_clicked"],
+    ]);
     for (const path of ["/", "/services", "/contact", "/roofing-website-design"]) {
       const response = await p.goto(base + path);
       assert.equal(response.status(), 200);
       assert.equal(await p.locator("h1").count(), 1);
       assert(await p.locator(".gll-nav").isVisible());
     }
+    await p.waitForLoadState("networkidle");
+    assert.equal(tags, 6);
     console.log("Errors", errors);
     assert.equal(errors.length, 0);
     console.log("Browser checks passed");

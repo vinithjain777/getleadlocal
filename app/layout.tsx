@@ -102,11 +102,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <SiteChrome>
-          <Script id="microsoft-clarity" strategy="afterInteractive">
-            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y5u1ek5biw");`}
-          </Script>
-        </SiteChrome>
+        <Script id="microsoft-clarity" strategy="beforeInteractive">
+          {`(function(w,d){
+            if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl || w.clarity) return;
+            w.clarity = function(){ (w.clarity.q = w.clarity.q || []).push(arguments); };
+            var tag = d.createElement("script");
+            tag.async = true;
+            tag.src = "https://www.clarity.ms/tag/y5u1ek5biw";
+            d.head.appendChild(tag);
+          })(window,document);`}
+        </Script>
       </body>
     </html>
   );

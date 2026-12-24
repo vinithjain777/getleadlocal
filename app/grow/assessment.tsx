@@ -327,7 +327,7 @@ export default function Assessment() {
     }
   }
   return (
-    <div className="grow" data-clarity-mask="true" ref={main}>
+    <div className="grow" ref={main}>
       <header className="go-top">
         <Link href="/" prefetch={false}>
           <Logo markClassName="size-9" />
@@ -420,6 +420,7 @@ export default function Assessment() {
             <div
               key={step}
               className={step === 0 ? "go-options trades" : "go-options"}
+              data-clarity-mask="true"
               role="radiogroup"
               aria-labelledby="question"
             >
@@ -470,13 +471,13 @@ export default function Assessment() {
               <ArrowLeft size={18} />
               Edit answers
             </button>
-            <p className="go-preview">
+            <p className="go-preview" data-clarity-mask="true">
               <Sparkles />
               Your best next step · {plan.opportunity}
             </p>
             <h1 tabIndex={-1}>Your Free Growth Plan Is Ready!</h1>
             <p>Enter your details to unlock your personalised recommendations.</p>
-            <form onSubmit={submit} className="go-form">
+            <form onSubmit={submit} className="go-form" data-clarity-mask="true">
               {fields.map(([name, label, type, auto], i) => (
                 <label key={name}>
                   {label}
@@ -561,7 +562,8 @@ export default function Assessment() {
                 <p id="assessment-privacy">
                   We use your details, answers and campaign source to prepare your plan and follow
                   up on your request. Web3Forms or our CRM processes your submission. Future
-                  marketing emails are optional.{" "}
+                  marketing emails are optional. We use Microsoft Clarity to understand how visitors
+                  use this check.{" "}
                   <a href="/contact" target="_blank" rel="noreferrer">
                     Contact us about your data
                   </a>
@@ -572,7 +574,7 @@ export default function Assessment() {
           </section>
         )}
         {step === 9 && draft && plan && (
-          <section className="go-results">
+          <section className="go-results" data-clarity-mask="true">
             {!saved && (
               <div className="go-failure">
                 Delivery unconfirmed. This plan is available in your browser.{" "}

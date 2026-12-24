@@ -30,7 +30,14 @@ export function track(event: EventName, step?: number) {
     (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
   )
     return;
-  // Local event only. A consent-aware analytics listener can forward these.
+  // Only fixed event names and question numbers go to the Clarity queue.
+  const { clarity } = window as Window & { clarity?: (action: "event", name: string) => void };
+  const milestone = step ? "assessment_step_" + step + "_completed" : event;
+  try {
+    clarity?.("event", milestone);
+  } catch {
+    // A blocked recorder must never interrupt lead delivery or booking.
+  }
   window.dispatchEvent(
     new CustomEvent("grow:analytics", { detail: { event, ...(step ? { step } : {}) } })
   );
