@@ -1,3 +1,4 @@
+import { SiteChrome } from "@/components/site-chrome";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { GeistSans, GeistMono } from "geist/font";
@@ -75,24 +76,37 @@ const jsonLd = {
   description: SITE_CONFIG.description,
   areaServed: "US",
   "@id": SITE_CONFIG.url + "/#agency",
-  serviceType: ["Website Design", "Digital Marketing", "Lead Generation", "Google Ads", "Meta Ads", "Local SEO"],
+  serviceType: [
+    "Website Design",
+    "Digital Marketing",
+    "Lead Generation",
+    "Google Ads",
+    "Meta Ads",
+    "Local SEO",
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased`}>
-        <Navbar />
+        <SiteChrome>
+          <Navbar />
+        </SiteChrome>
         <main>{children}</main>
-        <Footer />
-        <StickyMobileCTA />
+        <SiteChrome>
+          <Footer />
+          <StickyMobileCTA />
+        </SiteChrome>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Script id="microsoft-clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y5u1ek5biw");`}
-        </Script>
+        <SiteChrome>
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y5u1ek5biw");`}
+          </Script>
+        </SiteChrome>
       </body>
     </html>
   );

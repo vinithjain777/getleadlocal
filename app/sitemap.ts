@@ -8,6 +8,7 @@ import { GUIDE_CATEGORIES, MARKETING_GUIDES, GUIDE_DATE } from "@/lib/marketing-
 export default function sitemap(): MetadataRoute.Sitemap {
   const corePaths = [
     "",
+    "/grow",
     "/about",
     "/services",
     "/pricing",

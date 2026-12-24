@@ -1,0 +1,148 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const base = "http://127.0.0.1:3198";
+if (process.env.GROW_LEAD_WEBHOOK_URL)
+  throw new Error("Run against a local preview without a receiver");
+(async () => {
+  const b = await chromium.launch({ channel: "msedge", headless: true });
+  try {
+    const p = await b.newPage({ reducedMotion: "reduce" });
+    p.setDefaultTimeout(7000);
+    const errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.on("console", (m) => {
+      if (m.type() === "error" && !m.text().includes("503")) errors.push(m.text().slice(0, 100));
+    });
+    let mock = false,
+      sent = 0;
+    await p.route("**/*", async (r) => {
+      const u = new URL(r.request().url());
+      if (u.pathname === "/api/grow") {
+        const body = r.request().postDataJSON();
+        assert.equal(body.attribution.utm_source, "instagram");
+        assert.equal(body.currency, "GBP");
+        assert.equal(body.contact.marketingConsent, false);
+        sent++;
+        return mock
+          ? r.fulfill({ json: { saved: true } })
+          : r.fulfill({ status: 503, json: { saved: false } });
+      }
+      if (u.origin === base) return r.continue();
+      if (r.request().resourceType() === "script")
+        return r.fulfill({ contentType: "application/javascript", body: "" });
+      return r.fulfill({ status: 200, contentType: "text/html", body: "<p>Mock calendar</p>" });
+    });
+    await p.addInitScript(() => {
+      window.events = [];
+      window.addEventListener("grow:analytics", (e) => window.events.push(e.detail.event));
+    });
+    const size = (width) => p.setViewportSize({ width, height: width > 800 ? 860 : 812 });
+    const check = async (label) => {
+      const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert(over <= 0, label + " overflow " + over);
+    };
+    const snap = async (name) =>
+      p.screenshot({ path: "docs/grow-" + name + ".png", fullPage: true });
+    const click = async (t) => p.getByRole("button", { name: t }).first().click();
+    await p.goto(base + "/grow?utm_source=instagram&utm_medium=bio", { waitUntil: "networkidle" });
+    assert.equal(await p.title(), "Free Local Business Marketing Assessment | GetLeadLocal");
+    assert.equal(
+      await p.locator("[rel=canonical]").getAttribute("href"),
+      "https://getleadlocal.com/grow"
+    );
+    for (const width of [320, 360, 375, 390, 414, 480, 768, 1366]) {
+      await size(width);
+      await check("hero");
+      if ([390, 1366].includes(width)) await snap(width === 390 ? "mobile" : "desktop");
+    }
+    await size(320);
+    await click(/Start My Free Check/);
+    await click(/^Back/);
+    await click(/Start My Free Check/);
+    for (const [i, v] of [0, 2, 2, 4, 3, 4, 1].entries()) {
+      await check("q" + i);
+      if (i === 4) await p.locator("select").selectOption("GBP");
+      if (i === 0) {
+        await p.locator("[type=radio]").first().focus();
+        await p.keyboard.press("Space");
+      } else await p.locator(".go-options label").nth(v).click();
+      assert(await p.locator("[type=radio]").nth(v).isChecked());
+      if (i === 1) {
+        await size(390);
+        await snap("quiz");
+        await size(320);
+      }
+      await click(/Continue/);
+      if (i < 6) {
+        await click(/^Back/);
+        assert(await p.locator("[type=radio]").nth(v).isChecked());
+        await click(/Continue/);
+      }
+    }
+    await p.locator("form").waitFor();
+    await check("form");
+    await click(/Edit answers/);
+    await click(/Continue/);
+    await p.locator("form").waitFor();
+    await click(/Show My Growth Plan/);
+    assert.equal(sent, 0);
+    for (const [key, val] of Object.entries({
+      firstName: "Sam",
+      businessName: "Sample Plumbing",
+      country: "USA",
+      email: "test@example.com",
+      phone: "123",
+    }))
+      await p.locator("[name=" + key + "]").fill(val);
+    await click(/Show My Growth Plan/);
+    await p.locator("#phone-error").waitFor();
+    assert.equal(sent, 0);
+    await p.locator("[name=phone]").fill("");
+    await click(/Show My Growth Plan/);
+    await click(/View my plan anyway/);
+    await check("results");
+    assert.equal(await p.evaluate(() => window.events.includes("generate_lead")), false);
+    await click(/Retry submission/);
+    mock = true;
+    await click(/Show My Growth Plan/);
+    await p.locator(".go-scores").waitFor();
+    for (const w of [320, 390, 480, 1366]) {
+      await size(w);
+      await check("results");
+      if (w === 1366) await snap("results");
+    }
+    assert.equal(sent, 2);
+    assert.equal(await p.locator("iframe").count(), 0);
+    await click(/Book My Free Strategy/);
+    assert(
+      (await p.locator("iframe").getAttribute("src")).startsWith(
+        "https://calendly.com/vinithjain02/30min?"
+      )
+    );
+    assert.equal(
+      await p.locator("dialog a").getAttribute("href"),
+      "https://calendly.com/vinithjain02/30min"
+    );
+    await click(/Close/);
+    const events = await p.evaluate(() => window.events);
+    console.log(events);
+    assert.equal(events.filter((x) => x === "assessment_step_completed").length, 7);
+    assert.equal(events.filter((x) => x === "assessment_completed").length, 1);
+    assert(!events.includes("appointment_booked"));
+    assert.equal(events.filter((x) => x === "generate_lead").length, 1);
+    for (const path of ["/", "/services", "/contact", "/roofing-website-design"]) {
+      const response = await p.goto(base + path);
+      assert.equal(response.status(), 200);
+      assert.equal(await p.locator("h1").count(), 1);
+      assert(await p.locator(".gll-nav").isVisible());
+    }
+    console.log("Errors", errors);
+    assert.equal(errors.length, 0);
+    console.log("Browser checks passed");
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
