@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
-  ClipboardCheck,
   Megaphone,
   Calculator,
   PhoneCall,
@@ -119,12 +118,6 @@ export function Calendar({ sticky = false }: { sticky?: boolean }) {
 
 const resources = [
   {
-    name: "Website Audit Checklist",
-    icon: ClipboardCheck,
-    url: "/seo-checklist-for-local-small-business-websites",
-    file: false,
-  },
-  {
     name: "Local Business Advertising Guide",
     icon: Megaphone,
     url: process.env.NEXT_PUBLIC_GROW_AD_GUIDE,
@@ -154,14 +147,10 @@ const resources = [
     url: process.env.NEXT_PUBLIC_GROW_IDEAS,
     file: true,
   },
-  {
-    name: "Free Business Calculators",
-    icon: Calculator,
-    url: "https://localbizcalc.com",
-    file: false,
-  },
 ];
 export function Library() {
+  if (!resources.some(({ url }) => url)) return null;
+
   return (
     <section className="go-library">
       <h2>Free Tools &amp; Guides for Local Businesses</h2>
