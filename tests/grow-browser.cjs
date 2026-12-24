@@ -22,10 +22,23 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
         assert.equal(body.attribution.utm_source, "instagram");
         assert.equal(body.currency, "GBP");
         assert.equal(body.contact.marketingConsent, false);
+        return r.continue();
+      }
+      if (u.hostname === "api.web3forms.com") {
+        const headers = {
+          "Access-Control-Allow-Origin": base,
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+        };
+        if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers });
+        const fields = r.request().postDataJSON();
+        assert(fields.access_key);
+        assert.equal(fields.email, "test@example.com");
+        assert.equal(fields.utm_source, "instagram");
+        assert.equal(fields.marketingConsent, "No");
+        assert.equal(fields.marketingReadinessScore, "26/100");
         sent++;
-        return mock
-          ? r.fulfill({ json: { saved: true } })
-          : r.fulfill({ status: 503, json: { saved: false } });
+        return r.fulfill({ headers, json: { success: mock } });
       }
       if (u.origin === base) return r.continue();
       if (r.request().resourceType() === "script")
@@ -42,7 +55,7 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
       assert(over <= 0, label + " overflow " + over);
     };
     const snap = async (name) =>
-      p.screenshot({ path: "docs/grow-" + name + ".png", fullPage: true });
+      process.env.GROW_SCREENSHOTS === "1" && p.screenshot({ path: "docs/grow-" + name + ".png", fullPage: true });
     const click = async (t) => p.getByRole("button", { name: t }).first().click();
     await p.goto(base + "/grow?utm_source=instagram&utm_medium=bio", { waitUntil: "networkidle" });
     assert.equal(await p.title(), "Free Local Business Marketing Assessment | GetLeadLocal");

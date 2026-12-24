@@ -55,8 +55,30 @@ export async function POST(req: Request) {
   const existing = submissions.get(key);
   if (existing) return reply(existing.state === "saved" ? 200 : 409);
   const endpoint = process.env.GROW_LEAD_WEBHOOK_URL;
+  if (!endpoint) {
+    // Validation alone is not delivery. The browser must wait for Web3Forms.
+    const { firstName, recommendations, tags, marketingConsent, consentTimestamp, ...lead } =
+      payload(data);
+    return Response.json(
+      {
+        saved: false,
+        delivery: "web3forms",
+        fields: {
+          ...lead,
+          from_name: "GetLeadLocal Growth Assessment",
+          subject: "New lead - GetLeadLocal growth assessment",
+          name: firstName,
+          recommendations: recommendations.map((v, i) => i + 1 + ". " + v).join("\n"),
+          marketingConsent: marketingConsent ? "Yes - " + consentTimestamp : "No",
+          tags: tags.join(", "),
+          marketingReadinessScore: lead.marketingReadinessScore + "/100",
+          scoreCoverage: lead.scoreCoverage + "%",
+        },
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  }
   if (
-    !endpoint ||
     !URL.canParse(endpoint) ||
     new URL(endpoint).protocol !== "https:" ||
     submissions.size >= 5000

@@ -1,4 +1,5 @@
 "use client";
+import { WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -45,7 +46,7 @@ export function ContactForm({ websiteProject = false, service }: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          access_key: "81f1a7af-0858-44be-b131-1d4ab5633954",
+          access_key: WEB3FORMS_ACCESS_KEY,
           name: data.name,
           business: data.business,
           website: data.website || "Not provided",

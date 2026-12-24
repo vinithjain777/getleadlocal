@@ -1,4 +1,5 @@
 "use client";
+import { WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -293,11 +294,26 @@ export default function Assessment() {
         body: JSON.stringify(submission),
         signal: AbortSignal.timeout(12000),
       });
-      if (!res.ok || !(await res.json()).saved) {
+      if (!res.ok) {
         if (res.status === 400 || res.status === 403) {
           setFailure("Please check your details and try again.");
           return;
         }
+        throw Error();
+      }
+      const delivery = await res.json();
+      if (
+        delivery.delivery === "web3forms" &&
+        delivery.fields?.submissionId === submission.submissionId
+      ) {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ ...delivery.fields, access_key: WEB3FORMS_ACCESS_KEY }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!response.ok || (await response.json()).success !== true) throw Error();
+      } else if (delivery.saved !== true) {
         throw Error();
       }
       setSaved(true);
@@ -544,7 +560,8 @@ export default function Assessment() {
               {!privacy && (
                 <p id="assessment-privacy">
                   We use your details, answers and campaign source to prepare your plan and follow
-                  up on your request through our CRM. Future marketing emails are optional.{" "}
+                  up on your request. Web3Forms or our CRM processes your submission. Future
+                  marketing emails are optional.{" "}
                   <a href="/contact" target="_blank" rel="noreferrer">
                     Contact us about your data
                   </a>

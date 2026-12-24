@@ -59,7 +59,7 @@ const input = {
   },
   answers: [0, 2, 2, 0, 3, 2, 1],
 };
-const send = (data = input, ip = "test") =>
+const request = (data = input, ip = "test") =>
   POST(
     new Request("https://getleadlocal.com/api/grow", {
       method: "POST",
@@ -70,10 +70,25 @@ const send = (data = input, ip = "test") =>
       },
       body: JSON.stringify(data),
     })
-  ).then((r) => r.status);
+  );
+const send = async (...args) => (await request(...args)).status;
 (async () => {
   delete process.env.GROW_LEAD_WEBHOOK_URL;
-  assert.equal(await send(), 503);
+  global.fetch = async () => {
+    throw Error("Unexpected outbound request");
+  };
+  const preview = await request();
+  assert.equal(preview.status, 200);
+  const { saved, delivery, fields } = await preview.json();
+  assert.equal(saved, false);
+  assert.equal(delivery, "web3forms");
+  assert.equal(fields.email, input.contact.email);
+  assert.equal(fields.submissionId, input.submissionId);
+  assert.equal(fields.utm_source, "instagram");
+  assert.equal(fields.marketingConsent, "No");
+  assert.equal(fields.recommendations.split("\n").length, 3);
+  assert.equal(fields.scoreCoverage, "100%");
+  assert(!fields.access_key);
   for (const bad of [
     { email: "x" },
     { fax: "spam" },
