@@ -37,7 +37,7 @@ export const metadata = {
 };
 
 const groups = [
-  { label: "Website design", pattern: /website-design/, icon: Icons.PanelsTopLeft },
+  { label: "Website design", pattern: /website-design|landing-page-design|web-design-and-seo/, icon: Icons.PanelsTopLeft },
   { label: "Google Ads", pattern: /^google-ads/, icon: Icons.MousePointerClick },
   { label: "Facebook ads", pattern: /^facebook-ads/, icon: Icons.Megaphone },
   { label: "Local SEO", pattern: /seo|google-business-profile/, icon: Icons.MapPin },
@@ -118,7 +118,7 @@ export default function ServicesPage() {
                   <Icons.Plus aria-hidden className="ml-auto group-open:rotate-45" />
                 </summary>
                 <ul className="px-5 pb-4">
-                  {LOCAL_AGENCY_PAGES.filter(p => pattern.test(p.slug))
+                  {LOCAL_AGENCY_PAGES.filter(p => groups.find(group => group.pattern.test(p.slug))?.pattern === pattern)
                     .sort((a,b) => a.title.localeCompare(b.title, "en"))
                     .map(p => (
                       <li key={p.slug} className="border-t">

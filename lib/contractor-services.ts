@@ -94,6 +94,10 @@ export const CONTRACTOR_SERVICES: LocalAgencyPage[] = [
       {
         heading: "Match searches to work you actually perform",
         copy: "A company that repairs crawl space supports may receive calls about basement waterproofing or concrete leveling. We review recent enquiries with your estimator and map each supported service to a useful page. If you refer work out, make that clear.",
+        link: {
+          href: "/foundation-repair-marketing",
+          label: "Explore marketing for foundation inspections",
+        },
       },
       {
         heading: "Explain what happens during an inspection",

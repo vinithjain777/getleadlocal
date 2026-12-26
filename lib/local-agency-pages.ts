@@ -1,3 +1,6 @@
+import { TRADE_MARKETING } from "./trade-marketing";
+import { LOCAL_TRADES } from "./local-trades";
+import { AGENCY_OFFERS } from "./agency-offers";
 import { CONTRACTOR_SERVICES } from "./contractor-services";
 import { REMAINING_SERVICE_PAGES } from "./remaining-service-pages";
 import { WEBSITE_ADVERTISING_PAGES } from "./website-advertising-pages";
@@ -18,6 +21,9 @@ export interface LocalAgencyPage {
 }
 
 export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
+  ...TRADE_MARKETING,
+  ...LOCAL_TRADES,
+  ...AGENCY_OFFERS,
   ...CONTRACTOR_SERVICES,
   ...WEBSITE_ADVERTISING_PAGES,
   ...REMAINING_SERVICE_PAGES,
@@ -89,8 +95,8 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     action: "Discuss remodeling enquiries",
     sections: [
       { heading: "Define a suitable project", copy: "Tell us your service area, preferred project size, and whether you handle kitchens, bathrooms, or full renovations. Share when your estimator can visit and when the crew could start." },
-      { heading: "Show relevant completed work", copy: "Use real photographs and project details you have permission to share. Explain what your team did and the decisions the homeowner made, without suggesting every project will have the same cost or timeline." },
-      { heading: "Collect useful information", copy: "A request form can ask about the room, location, proposed work, and preferred contact method. Your team can discuss budget and schedule before deciding whether a site visit makes sense." },
+      { heading: "Show relevant completed work", copy: "Use real photographs and project details you have permission to share. Explain what your team did and the decisions the homeowner made, without suggesting every project will have the same cost or timeline.", link: { href: "/home-remodeling-marketing", label: "Plan marketing for home remodels" } },
+      { heading: "Collect useful information", copy: "A request form can ask about the room, location, proposed work, and preferred contact method. Your team can discuss budget and schedule before deciding whether a site visit makes sense.", link: { href: "/bathroom-remodeling-marketing", label: "Qualify bathroom projects" } },
       { heading: "Choose how to reach customers", copy: "We can review local search pages or scope an advertising test for the service you want to grow. You approve the scope and budget before campaigns begin.", link: { href: "/google-ads-for-remodeling-companies", label: "Explore Google Ads for remodeling companies" } },
       { heading: "Follow the project to a decision", copy: "Keep the first conversation, site visit, proposal, and agreed follow-up date together. A homeowner may need time to compare scopes, so review campaigns after sufficient time for projects to close." },
       { heading: "Plan with your actual capacity", copy: "Share your website and examples of work you want more of. We will discuss the scope, expected response process, and fees before you commit.", link: { href: "/contact", label: "Talk about my remodeling business" } },
@@ -118,7 +124,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     intro: "Contractor marketing services should help your business reach customers who need the work your crews can deliver. GetLeadLocal can review your website, local search presence, advertising, and enquiry process to build a plan around the jobs you want.",
     action: "Discuss my contractor marketing plan",
     sections: [
-      { heading: "Start with the work your team can take", copy: "Tell us which services you want to grow, where your crews work, and how many extra jobs you can handle. A remodeler seeking kitchen projects has a different sales process from a plumbing company answering emergency calls." },
+      { heading: "Start with the work your team can take", copy: "Tell us which services you want to grow, where your crews work, and how many extra jobs you can handle. A remodeler seeking kitchen projects has a different sales process from a plumbing company answering emergency calls.", link: { href: "/done-for-you-marketing", label: "See which marketing tasks we can manage" } },
       { heading: "Help a customer decide to contact you", copy: "We review whether your website explains your services, service area, and next step. With your permission, photographs of real work and clear project descriptions can help a homeowner understand what your company does.", link: { href: "/contractor-website-design", label: "Explore contractor website design" } },
       { heading: "Be present when local customers search", copy: "We can review your business listing and service pages for accurate contact details and useful information. Any local SEO work is scoped around your actual business and locations.", link: { href: "/seo-for-contractors", label: "See contractor SEO services" } },
       { heading: "Choose an advertising test", copy: "For a service you want to promote now, we can discuss a search or social advertising campaign. You approve the proposed work and advertising budget before a campaign starts.", link: { href: "/google-ads-for-contractors", label: "Explore Google Ads for contractors" } },
@@ -209,9 +215,9 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     action: "Discuss my contractor website",
     sections: [
       { heading: "Make your best work easy to see", copy: "Choose projects you would like to repeat. Share photographs you have permission to use, the materials involved, and what the homeowner asked you to solve. We can organize those details into a gallery that helps prospects recognize the kind of work you do." },
-      { heading: "Answer the questions that affect an estimate", copy: "A flooring installer might need room sizes and an installation address. A roofer might need to know whether the caller wants a repair or a full replacement. We plan the form around the details your office needs for the next conversation." },
+      { heading: "Answer the questions that affect an estimate", copy: "A flooring installer might need room sizes and an installation address. A roofer might need to know whether the caller wants a repair or a full replacement. We plan the form around the details your office needs for the next conversation.", link: { href: "/lead-generation-website-design", label: "See how we design quote forms" } },
       { heading: "Reach the right person on a phone", copy: "We check the click-to-call button and quote form on mobile. Tell us who answers calls, where requests should go, and when someone will follow up so customers know what to expect." },
-      { heading: "Build around your real service area", copy: "We use the towns and services you actually cover when planning your pages. If a customer outside your driving area asks for a visit, your site should make those boundaries clear before your team spends time preparing a quote." },
+      { heading: "Build around your real service area", copy: "We use the towns and services you actually cover when planning your pages. If a customer outside your driving area asks for a visit, your site should make those boundaries clear before your team spends time preparing a quote.", link: { href: "/web-design-and-seo-services", label: "Plan website design and SEO together" } },
       { heading: "Choose a website package", copy: "The Starter package is $297 per month in US dollars and includes up to five core pages, hosting, SSL, maintenance, forms and basic on-page SEO. Taxes and applicable third-party charges are separate. We provide the project scope and terms before you commit.", link: { href: "/pricing", label: "See package details" } },
       { heading: "Bring your plans to a website consultation", copy: "Send us your current website if you have one, the services you want to promote, and any project photos. We will discuss the pages, the quote process, and the work involved in launching your site.", link: { href: "/services/websites-for-small-businesses", label: "Explore website development" } },
     ],
@@ -224,7 +230,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     action: "Request a contractor SEO review",
     sections: [
       { heading: "Choose the jobs you want to grow", copy: "Tell us which services your crews have capacity for and where you can work profitably. A plumbing company may want more planned water heater replacements while its emergency schedule is already full. Those goals shape which pages to review first." },
-      { heading: "Make service pages useful to customers", copy: "We look for the questions a customer needs answered before requesting an estimate. Service details, genuine project photos, and clear contact options can help visitors understand whether your business is a fit." },
+      { heading: "Make service pages useful to customers", copy: "We look for the questions a customer needs answered before requesting an estimate. Service details, genuine project photos, and clear contact options can help visitors understand whether your business is a fit.", link: { href: "/locksmith-seo", label: "See how locksmiths can explain emergency callouts" } },
       { heading: "Keep your business listing accurate", copy: "We review your Google Business Profile for accurate hours, contact information, services, and service area. Any changes depend on your actual business information and Google’s eligibility rules.", link: { href: "/google-business-profile-optimization-service", label: "Explore business profile optimization" } },
       { heading: "Find technical issues that block customers", copy: "We check whether important pages load on phones, whether their titles describe the work, and whether search engines can reach them. We also look for a working route from the service page to your phone or form." },
       { heading: "Review calls through to booked work", copy: "Your team can record which calls came from search, whether they were within your service area, and whether they booked. We use that feedback to choose the next improvement instead of judging the work only by visits." },

@@ -159,7 +159,7 @@ export const REMAINING_SERVICE_PAGES: LocalAgencyPage[] = [
     action: "Discuss pressure washing enquiries",
     sections: [
       { heading: "Choose your project mix", copy: "Tell us whether your crew wants residential driveways, commercial properties, or another type of work. Share your travel radius, minimum job size, and available dates." },
-      { heading: "Show the services you provide", copy: "Use genuine project photographs with permission and explain which surfaces you clean. Your team should assess the surface and agree on the method before giving a customer a final scope." },
+      { heading: "Show the services you provide", copy: "Use genuine project photographs with permission and explain which surfaces you clean. Your team should assess the surface and agree on the method before giving a customer a final scope.", link: { href: "/pressure-washing-seo", label: "Explore pressure washing SEO" } },
       { heading: "Reach customers in your area", copy: "We can review your website and local listings or discuss an advertising test. You approve the work and advertising budget before a campaign starts.", link: { href: "/services/local-seo", label: "See our local SEO service" } },
       { heading: "Collect the details needed for a quote", copy: "Ask for the address, surface type, approximate size, and preferred contact method. Your office can request photos or arrange a visit when needed." },
       { heading: "Track quotes and completed work", copy: "Record the source, location, quote, and outcome. Review travel time and project margin alongside enquiry cost to see whether the jobs fit your business." },
@@ -173,7 +173,7 @@ export const REMAINING_SERVICE_PAGES: LocalAgencyPage[] = [
     intro: "Junk removal marketing works best when a customer can quickly check what you haul and ask for a pickup price. GetLeadLocal can plan marketing around the items you accept, your service area, and the times your team can respond.",
     action: "Discuss junk removal enquiries",
     sections: [
-      { heading: "Define a suitable pickup", copy: "Tell us which items and load sizes you accept, where your trucks operate, and when collection slots are available. Identify items your business cannot remove so customers can check before booking." },
+      { heading: "Define a suitable pickup", copy: "Tell us which items and load sizes you accept, where your trucks operate, and when collection slots are available. Identify items your business cannot remove so customers can check before booking.", link: { href: "/junk-removal-seo", label: "Explore junk removal SEO" } },
       { heading: "Answer the first pricing question", copy: "A curbside sofa and a third-floor sofa may take up the same truck space. Ask about stairs, parking and disassembly before quoting. A useful request might read “Two-seat sofa, second floor, no elevator, driveway parking, Friday afternoon.” Ask for the ZIP code and a photo before confirming the route." },
       { heading: "Help local customers reach you", copy: "We can review your local business listing and service pages, then discuss an advertising test for your chosen areas and hours.", link: { href: "/google-ads-for-junk-removal", label: "Plan Google Ads for junk removal" } },
       { heading: "Route each request", copy: "A form can ask for the location, items, access details, and preferred pickup time. Your office can request photos and confirm the quote before dispatch." },
@@ -190,7 +190,7 @@ export const REMAINING_SERVICE_PAGES: LocalAgencyPage[] = [
     sections: [
       { heading: "Choose the moves you accept", copy: "Tell us the origin and destination areas you cover, the move sizes your vehicles handle, and the dates available. Your team should confirm any applicable operating requirements." },
       { heading: "Set expectations for an estimate", copy: "Explain how customers can request a quote and what information your estimator needs. Confirm access, inventory, and the scope directly before agreeing on a price." },
-      { heading: "Present your services clearly", copy: "We can review your website and business listing for accurate service details, contact information, and hours. Use real team and vehicle photos you have permission to share." },
+      { heading: "Present your services clearly", copy: "We can review your website and business listing for accurate service details, contact information, and hours. Use real team and vehicle photos you have permission to share.", link: { href: "/moving-company-seo", label: "See moving company SEO" } },
       { heading: "Qualify the request", copy: "Ask for moving date, origin, destination, property size, and a contact method. Your office can then decide whether to arrange a survey or discuss inventory." },
       { heading: "Track estimates to bookings", copy: "Record the source, dates, quoted move, booking, and result. Compare the cost of enquiries with completed moves and the capacity used." },
       { heading: "Plan your next campaign", copy: "Share your website, service areas, and available capacity. We will discuss the work, costs, and enquiry process before you decide.", link: { href: "/contact", label: "Contact GetLeadLocal" } },
@@ -204,7 +204,7 @@ export const REMAINING_SERVICE_PAGES: LocalAgencyPage[] = [
     action: "Discuss fencing enquiries",
     sections: [
       { heading: "Choose the work your crew accepts", copy: "Tell us the fence materials, repair and installation work, service radius, and project sizes you take. Share when your estimator and installers have capacity." },
-      { heading: "Show relevant projects", copy: "Use real project photographs with permission and describe the materials and work performed. Confirm site conditions, boundaries, and customer requirements before providing the final scope." },
+      { heading: "Show relevant projects", copy: "Use real project photographs with permission and describe the materials and work performed. Confirm site conditions, boundaries, and customer requirements before providing the final scope.", link: { href: "/fence-company-seo", label: "See how fence company SEO works" } },
       { heading: "Make the estimate request useful", copy: "Ask for the property location, fence type, approximate length, and best contact method. Your team can determine whether a site visit is needed." },
       { heading: "Reach local customers", copy: "We can review your service page and listing or discuss an advertising test for the jobs you select. You approve the campaign scope and budget.", link: { href: "/services/google-ads", label: "See Google Ads services" } },
       { heading: "Follow proposals to a decision", copy: "Record site visits, proposals, agreed follow-up dates, and signed jobs. Compare enquiry sources after allowing time for homeowners to make a decision." },

@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/constants";
+import { CALENDLY_URL, SITE_CONFIG } from "@/lib/constants";
 import type { LocalAgencyPage } from "@/lib/local-agency-pages";
 
 export function LocalAgencyLanding({ page }: { page: LocalAgencyPage }) {
@@ -41,6 +41,7 @@ export function LocalAgencyLanding({ page }: { page: LocalAgencyPage }) {
             <div className="flex flex-wrap items-center gap-6">
               <Link className="btn-primary" href="/contact">{page.action}<ArrowUpRight size={18} aria-hidden /></Link>
               <Link className="font-bold underline underline-offset-4" href="/pricing">View pricing</Link>
+              <Link className="font-semibold underline underline-offset-4" href="/grow">Take the free marketing check</Link>
             </div>
           </header>
           <nav aria-label="On this page" className="brand-feature-panel p-6">
@@ -72,7 +73,14 @@ export function LocalAgencyLanding({ page }: { page: LocalAgencyPage }) {
           <div className="mt-6 bg-navy-900 rounded-2xl p-7 md:p-10">
             <p className="text-3xl font-bold mb-3">Which jobs would you like to book more often?</p>
             <p className="mb-6">Tell us what you do and where you work. We’ll discuss which service fits your budget and how to track requests that turn into jobs.</p>
-            <Link className="btn-primary" href="/contact">{page.action}<ArrowUpRight size={18} aria-hidden /></Link>
+            <div className="flex flex-wrap items-center gap-6">
+              <a className="btn-primary" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+                Book a free strategy call <ArrowUpRight size={18} aria-hidden />
+              </a>
+              <Link className="font-semibold text-white underline underline-offset-4" href="/contact">
+                Request a proposal
+              </Link>
+            </div>
           </div>
         </div>
       </div>
