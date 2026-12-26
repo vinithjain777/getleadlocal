@@ -1,3 +1,4 @@
+import { CONTRACTOR_SERVICES } from "./contractor-services";
 import { REMAINING_SERVICE_PAGES } from "./remaining-service-pages";
 import { WEBSITE_ADVERTISING_PAGES } from "./website-advertising-pages";
 
@@ -17,6 +18,7 @@ export interface LocalAgencyPage {
 }
 
 export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
+  ...CONTRACTOR_SERVICES,
   ...WEBSITE_ADVERTISING_PAGES,
   ...REMAINING_SERVICE_PAGES,
   {
@@ -36,16 +38,16 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
   },
   {
     slug: "pest-control-lead-generation",
-    title: "Pest Control Lead Generation for Local Service Businesses",
+    title: "Pest Control Marketing and Lead Generation",
     description: "Plan pest control marketing around your service area, supported treatments, and appointment capacity.",
-    intro: "Pest control lead generation should help your team respond to people who need services you actually provide. GetLeadLocal can plan marketing around your service area, appointment capacity, and approved treatments.",
+    intro: "Pest control marketing can fill gaps on an existing route or bring in new inspection requests. Tell us which kind of work you want to book. GetLeadLocal can plan marketing around your service area, appointment capacity, and approved treatments.",
     action: "Discuss pest control enquiries",
     sections: [
       { heading: "Choose the treatments to promote", copy: "List the pests and properties your team can serve, the relevant service areas, and the hours your office can answer. Confirm any required qualifications with your own team before promoting a service." },
-      { heading: "Explain the first visit", copy: "A customer may want to know how to request an inspection and what information to provide. Your page can explain the next step without promising a particular treatment or result before assessment." },
+      { heading: "Explain the first visit", copy: "A homeowner asking about ants this week and a property manager comparing quarterly service need different information. We can offer an inspection request for the first visitor and a site walkthrough for the second. Your office confirms the property type, ZIP code and visit schedule before booking." },
       { heading: "Reach people searching for help", copy: "We can discuss Google Ads for the services you select and review search terms that produce unsuitable calls. You approve the management scope and advertising budget.", link: { href: "/google-ads-for-pest-control", label: "Explore pest control Google Ads" } },
       { heading: "Route the enquiry to your office", copy: "Ask for the property location, the reported pest, and a contact method. Your team can confirm service eligibility and arrange the appropriate appointment." },
-      { heading: "Track appointments and follow-up", copy: "Record enquiry source, inspection booking, and the outcome. Review recurring service requests separately from one-time visits when assessing your marketing." },
+      { heading: "Track appointments and follow-up", copy: "For a recurring plan, record the first paid visit and whether the customer continues after the next scheduled service. For one-time jobs, track completed visits and travel time. Compare those outcomes by source before expanding to another town." },
       { heading: "Agree on a practical plan", copy: "Share the services, towns, and appointment capacity you want to promote. We will discuss the work, fees, and responsibilities before starting.", link: { href: "/contact", label: "Contact GetLeadLocal" } },
     ],
   },

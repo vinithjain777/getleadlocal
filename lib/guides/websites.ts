@@ -143,13 +143,21 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
     keywords: [
       "website management services for small businesses",
       "website management services for small business",
+      "website maintenance services",
     ],
-    title: "Website Management Services for Small Businesses After Launch",
+    title: "Website Maintenance Services and Small Business Site Management",
     description:
       "Set a practical care scope for content changes, form delivery, renewals, backups, and urgent fixes. Know what your team still owns.",
     intro:
-      "Website management services for small businesses should make one thing clear. If your quote form stops delivering on Monday morning, who spots it and who fixes it? Use this guide to decide which jobs you want a provider to own and what to include in a care quote.",
+      "Website maintenance services should make one thing clear. If your quote form stops delivering on Monday morning, who spots it and who fixes it? Use this guide to decide which jobs you want a provider to own and what to include in a care quote.",
     sections: [
+      {
+        heading: "Choose between ongoing care and a one-time repair",
+        paragraphs: [
+          "A broken button may need a single repair. A site with seasonal offers, staff changes and booking forms needs someone to check the full journey regularly. Ask us to review your platform and agree which changes are covered. Our Starter plan includes maintenance on the sites we provide. We assess existing sites separately.",
+          "Ask for a sample monthly log. Look for the last successful form test, backup date, open faults and who will handle them. A contractor should be able to verify that a test quote request reached the correct dispatcher.",
+        ],
+      },
       {
         heading: "Write down recurring checks and owners",
         paragraphs: [
@@ -377,13 +385,20 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
   },
   {
     slug: "website-redesign-for-small-business",
-    keywords: ["website redesign for small business"],
-    title: "Website Redesign for Small Business Owners With an Existing Site",
+    keywords: ["website redesign for small business", "website redesign services"],
+    title: "Website Redesign Services for Small Business Owners",
     description:
       "Plan a redesign around the URLs, enquiries, and integrations you need to keep. Includes a launch-day handover checklist.",
     intro:
-      "Website redesign for small business owners should protect the calls you already receive. Tell us which pages customers use and which tasks frustrate them. We’ll plan what to keep, what to rebuild, and how to check the booking route on launch day.",
+      "Website redesign services should protect the calls you already receive. Tell us which pages customers use and which tasks frustrate them. We’ll plan what to keep, what to rebuild, and how to check the booking route on launch day.",
     sections: [
+      {
+        heading: "Decide what is worth rebuilding",
+        paragraphs: [
+          "If your only problem is a long estimate form, try a shorter version on one busy page first. If customers cannot find the right service, the layout breaks on mobile and your team cannot edit the site, ask for a redesign proposal.",
+          "For example, a roofer might keep the roof repair URL, move storm damage photos beside the estimate button and send requests to the correct branch by ZIP code. Ask us to price design, copy, migration and booking integration separately from monthly care.",
+        ],
+      },
       {
         heading: "Map the old site to the new one",
         paragraphs: [
@@ -514,6 +529,6 @@ export const WEBSITE_GUIDES: MarketingGuide[] = articles.map((article) => ({
   ...article,
   category: "websites",
   published: "2026-11-22",
-  updated: "2026-11-26",
+  updated: ["website-management-services-for-small-businesses", "website-redesign-for-small-business"].includes(article.slug) ? "2026-12-26" : "2026-11-26",
   contactCta: "Discuss my website project",
 }));

@@ -168,14 +168,14 @@ export const REMAINING_SERVICE_PAGES: LocalAgencyPage[] = [
   },
   {
     slug: "junk-removal-lead-generation",
-    title: "Junk Removal Lead Generation for Local Pickups",
+    title: "Junk Removal Marketing and Lead Generation",
     description: "Plan junk removal marketing around your pickup area, accepted items, and available trucks.",
-    intro: "Junk removal lead generation should help your office identify pickups your trucks can handle. GetLeadLocal can plan marketing around the items you accept, your service area, and the times your team can respond.",
+    intro: "Junk removal marketing works best when a customer can quickly check what you haul and ask for a pickup price. GetLeadLocal can plan marketing around the items you accept, your service area, and the times your team can respond.",
     action: "Discuss junk removal enquiries",
     sections: [
       { heading: "Define a suitable pickup", copy: "Tell us which items and load sizes you accept, where your trucks operate, and when collection slots are available. Identify items your business cannot remove so customers can check before booking." },
-      { heading: "Answer the first pricing question", copy: "Explain how your business assesses a load and what information is needed before a final quote. Your team can confirm any access, disposal, or labor requirements with the customer." },
-      { heading: "Help local customers reach you", copy: "We can review your local business listing and service pages, then discuss an advertising test for your chosen areas and hours.", link: { href: "/services/google-ads", label: "Explore Google Ads management" } },
+      { heading: "Answer the first pricing question", copy: "A curbside sofa and a third-floor sofa may take up the same truck space. Ask about stairs, parking and disassembly before quoting. A useful request might read “Two-seat sofa, second floor, no elevator, driveway parking, Friday afternoon.” Ask for the ZIP code and a photo before confirming the route." },
+      { heading: "Help local customers reach you", copy: "We can review your local business listing and service pages, then discuss an advertising test for your chosen areas and hours.", link: { href: "/google-ads-for-junk-removal", label: "Plan Google Ads for junk removal" } },
       { heading: "Route each request", copy: "A form can ask for the location, items, access details, and preferred pickup time. Your office can request photos and confirm the quote before dispatch." },
       { heading: "Review completed pickups", copy: "Track the source, location, quoted load, booking, and final outcome. Compare marketing cost with completed pickups and account for disposal, labor, and travel." },
       { heading: "Discuss a campaign", copy: "Share your current website and the types of pickups you want. We will explain the proposed work, fees, and advertising budget before starting.", link: { href: "/contact", label: "Contact GetLeadLocal" } },

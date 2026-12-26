@@ -1,3 +1,4 @@
+import { CONTRACTOR_ARTICLES } from "./contractor-articles";
 export interface BlogPostSection {
   heading: string;
   paragraphs: string[];
@@ -10,6 +11,8 @@ export interface BlogPost {
   category: string;
   author: string;
   date: string;
+  updated?: string;
+  source?: { label: string; href: string; checked: string };
   readTime: string;
   description: string;
   slug: string;
@@ -20,6 +23,7 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...CONTRACTOR_ARTICLES,
   {
     id: 22,
     title: "How to Grow a Cleaning Business With Recurring Customers",
@@ -68,15 +72,17 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 20,
-    title: "How to Get Construction Clients for the Projects You Build",
+    title: "How to Get Construction Leads That Fit Your Crew",
     category: "Construction Marketing",
     author: "GetLeadLocal",
     date: "Dec 13, 2026",
     readTime: "6 min read",
     description: "Plan construction outreach, qualify projects, and follow proposals through to a decision.",
+    updated: "Dec 26, 2026",
     slug: "how-to-get-construction-clients",
-    intro: "How to get construction clients starts with the projects your team can build and the time your estimator has available. Choose the project types and locations you want before deciding how to reach prospective customers.",
+    intro: "Wondering how to get construction leads your team can actually quote this month? Give prospects a concrete example of a project you would visit and the details you need before committing to a site meeting.",
     sections: [
+      { heading: "Decide which enquiries deserve a site visit", paragraphs: ["A homeowner wants a two-story addition and has preliminary plans. Ask for the town, approximate size, budget range and target start date. If your team only handles interior work, explain that on the request page. If the work fits, give the estimator the plans and a named decision-maker before the visit."] },
       { heading: "Choose your target projects", paragraphs: ["Review the scope, location, size, and timeline of recent projects. Decide which work you want to repeat and how many new estimates your team can prepare."] },
       { heading: "Show relevant experience", paragraphs: ["With permission, use genuine photographs and descriptions of work your company completed. Explain your scope and give prospective clients a clear way to discuss their own project."] },
       { heading: "Build local relationships", paragraphs: ["Reach out to relevant architects, property managers, and trade partners. Explain the project types and service areas that fit your team, then record any agreed follow-up."] },
@@ -84,6 +90,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { heading: "Track proposals to a decision", paragraphs: ["Record the enquiry source, site visit, proposal date, agreed next step, and outcome. Construction decisions can take time, so compare sources after proposals have had a reasonable opportunity to close."] },
     ],
     relatedLinks: [
+      {"label":"Contractor marketing automation","href":"/marketing-automation-for-contractors","description":"Keep track of open bids and follow-up dates."},
       { label: "Construction marketing agency", href: "/construction-marketing-agency", description: "Discuss marketing for the projects your company wants." },
       { label: "SEO for construction companies", href: "/seo-for-construction-companies", description: "Explore local search improvements for construction services." },
     ],
@@ -91,15 +98,17 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 21,
-    title: "How Much Does a Contractor Website Cost?",
+    title: "How Much Does a Website Cost for a Contractor?",
     category: "Contractor Websites",
     author: "GetLeadLocal",
     date: "Dec 13, 2026",
     readTime: "6 min read",
     description: "Compare contractor website pricing by scope, hosting, maintenance, and the way customers request quotes.",
+    updated: "Dec 26, 2026",
     slug: "how-much-does-a-contractor-website-cost",
-    intro: "How much a contractor website costs depends on the pages, features, content, and ongoing support your business needs. Ask for the initial work and recurring charges in writing before comparing proposals.",
+    intro: "How much does a website cost when you need it to book jobs? Compare the first year of a monthly package with the build fee and upkeep of a one-time project. Include the features your office will use.",
     sections: [
+      { heading: "Price the same five pages in each proposal", paragraphs: ["For an electrician, a starter scope could cover home, panel upgrades, EV charger installation, service area and contact. Price the copy, project photos, mobile call buttons, estimate form and delivery test. Request separate prices for a scheduling calendar, dispatch integration and extra service pages.","At $297 per month, twelve months of Starter total $3,564 before any applicable extras. A hypothetical $2,400 build plus $100 per month of care totals $3,600 in year one. In year two, ask what you still pay, who owns the files and what happens if you cancel."] },
       { heading: "Decide what customers need to do", paragraphs: ["A five-page site with a quote request form has a different scope from a site with customer accounts or complex scheduling. List your services and the information your office needs from an enquiry."] },
       { heading: "Compare what is included", paragraphs: ["Ask whether the price covers design, mobile layout, content preparation, hosting, SSL, maintenance, forms, and basic on-page SEO. Confirm which images and business details you need to supply."] },
       { heading: "Understand ongoing costs", paragraphs: ["Check monthly fees, third-party software or messaging charges, taxes, and the cost of work outside the agreed scope. Ask for the applicable setup, cancellation, and ownership terms before committing."] },
@@ -107,6 +116,8 @@ export const BLOG_POSTS: BlogPost[] = [
       { heading: "Compare a GetLeadLocal package", paragraphs: ["GetLeadLocal lists its Starter package at $297 per month in US dollars, including up to five core pages, hosting, SSL, maintenance, and forms. Applicable taxes and third-party charges are separate. Ask for a written proposal for your project."] },
     ],
     relatedLinks: [
+      {"label":"Website maintenance services","href":"/website-management-services-for-small-businesses","description":"Compare ongoing support and one-time repairs."},
+      {"label":"Website redesign services","href":"/website-redesign-for-small-business","description":"Decide which pages to keep and what to rebuild."},
       { label: "Contractor website design", href: "/contractor-website-design", description: "Discuss a website and quote process for your business." },
       { label: "Monthly pricing", href: "/pricing", description: "Review the package inclusions and cost disclosures." },
     ],
@@ -114,15 +125,17 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 18,
-    title: "How to Get Painting Contracts in Your Service Area",
+    title: "How to Get Painting Leads and Win Local Contracts",
     category: "Painting Marketing",
     author: "GetLeadLocal",
     date: "Dec 7, 2026",
     readTime: "5 min read",
     description: "Plan painting outreach, prepare clear estimates, and track the projects your crew wants to book.",
+    updated: "Dec 26, 2026",
     slug: "how-to-get-painting-contracts",
-    intro: "How to get painting contracts starts with the projects your crew has time and equipment to complete. Choose the locations and job types you want before investing in outreach or advertising.",
+    intro: "How to get painting leads for the right projects is a scheduling question. Show the kind of work you want to quote. If you have two open weekdays, a small interior repaint may fit better than an exterior that needs a full crew.",
     sections: [
+      { heading: "Give homeowners an example estimate request", paragraphs: ["“We need two bedrooms repainted in Oak Park before moving in next month. The walls need minor patching and we want the trim included. Can you visit on Tuesday?”","Use this as a prompt beside the quote form. Ask for the ZIP code, interior or exterior, approximate size and a way to call back. Your estimator can confirm ceiling height and surface condition during the visit."] },
       { heading: "Choose the jobs that fit", paragraphs: ["List the interior, exterior, residential, or commercial work you accept. Review crew availability, travel time, and the minimum job size that makes an estimate worthwhile."] },
       { heading: "Show real work", paragraphs: ["With permission, share project photographs and describe the surfaces, preparation, and work completed. A property manager and a homeowner may need different details before requesting an estimate."] },
       { heading: "Make a visit easy to arrange", paragraphs: ["Give customers a clear way to share the property location, work needed, and their preferred contact method. Confirm access and scope before promising a price."] },
@@ -130,6 +143,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { heading: "Compare signed projects", paragraphs: ["Track where each enquiry came from and whether it became a visit, estimate, and booked project. Compare the cost and margin of the projects you actually complete."] },
     ],
     relatedLinks: [
+      {"label":"Follow up on a painting quote","href":"/blog/how-to-follow-up-on-a-quote","description":"Use sample messages after the walkthrough."},
       { label: "Painting lead generation", href: "/painting-lead-generation", description: "Discuss marketing for the painting work you want." },
       { label: "Google Ads for painters", href: "/google-ads-for-painters", description: "Explore paid search for your painting services." },
     ],
@@ -183,15 +197,17 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 17,
-    title: "How to Get Commercial Cleaning Contracts",
+    title: "How to Get Commercial Cleaning Clients and Contracts",
     category: "Cleaning Marketing",
     author: "GetLeadLocal",
     date: "Dec 7, 2026",
     readTime: "6 min read",
     description: "Plan commercial cleaning outreach, qualify properties, and prepare proposals for recurring service.",
+    updated: "Dec 26, 2026",
     slug: "how-to-get-commercial-cleaning-contracts",
-    intro: "How to get commercial cleaning contracts depends on the properties your staff can serve and the hours your customers need. Start by defining a manageable service area and a clear process for quoting recurring work.",
+    intro: "To work out how to get commercial cleaning clients, first match your team’s available hours to the buildings you can serve. Pick a route and a building type before you start outreach.",
     sections: [
+      { heading: "Turn a walkthrough into a comparable bid", paragraphs: ["For a dental office requesting three evening visits a week, ask the manager to mark the reception area, restrooms and offices on a floor plan. Document excluded areas, supply responsibility and access after closing. Confirm any specialist requirements before accepting that work.","Quote the initial clean separately from recurring visits. Ask when the current contract ends, who approves the proposal and which day to follow up."] },
       { heading: "Choose the properties you can serve", paragraphs: ["List the building types, locations, and service hours that fit your staffing. An office seeking evening cleaning has different requirements from a property needing daytime service."] },
       { heading: "Prepare for a walkthrough", paragraphs: ["Ask about property size, cleaning frequency, access times, supplies, and the person approving the contract. Confirm the scope during a visit before preparing your price."] },
       { heading: "Reach local decision-makers", paragraphs: ["Make your commercial service clear on your website and business listing. For direct outreach, focus on organizations that match your service area and explain what information you need to prepare an estimate."] },
@@ -275,15 +291,17 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 12,
-    title: "How Much Does Local SEO Cost for a Small Business?",
+    title: "Local SEO Pricing for Small Businesses",
     category: "Local SEO",
     author: "GetLeadLocal",
     date: "Dec 7, 2026",
     readTime: "6 min read",
     description: "Understand what affects local SEO pricing and compare the deliverables in a small business SEO proposal.",
+    updated: "Dec 26, 2026",
     slug: "how-much-does-local-seo-cost",
-    intro: "How much local SEO costs depends on the work your business needs, how many locations you manage, and the scope you agree with your provider. Start by asking what will be done each month and who is responsible for supplying information.",
+    intro: "Local SEO pricing depends on the starting work and the ongoing support your business needs. At GetLeadLocal, ongoing local SEO is included in the $597 monthly Growth package. That price covers more than SEO alone.",
     sections: [
+      { heading: "Compare the first month with the sixth", paragraphs: ["For one plumbing location, the initial scope might include correcting business details, checking call and form tracking and rewriting the drain cleaning page. Ask which of these jobs carries a setup fee.","In a later month, ask to see calls by service, missed enquiries and the next change proposed. Twelve months at $597 total $7,164 before applicable extras. Compare that full scope with any standalone SEO quote."] },
       { heading: "What changes the scope?", paragraphs: ["A business with one location and an accurate website may need a different plan from a company with multiple offices, inconsistent listings, and outdated service pages. Ask the provider to review your starting point before quoting."] },
       { heading: "Compare actual deliverables", paragraphs: ["A proposal should explain whether the work includes reviewing your Google Business Profile, researching local services, improving pages, checking technical issues, or reporting. Ask how often changes are reviewed and what your team must approve."] },
       { heading: "Separate fees and other charges", paragraphs: ["Check the monthly service fee, any setup work, software costs, taxes, and advertising spend. SEO and paid ads can be sold together, so ask which amount covers each service and what the provider needs access to."] },
@@ -369,19 +387,21 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 7,
-    title: "How to Get More Leads for Your Plumbing Business: A Practical Plan",
+    title: "How to Grow a Plumbing Business With More Local Leads",
     category: "Plumbing Marketing",
     author: "GetLeadLocal",
     date: "Oct 10, 2026",
     readTime: "10 min read",
     description:
       "Learn how to get more leads for your plumbing business using local search, referrals, paid ads, better follow-up, and a simple way to track booked jobs.",
+    updated: "Dec 26, 2026",
     slug: "how-to-get-more-plumbing-leads",
     intro:
-      "If you are asking how to get more leads for my plumbing business, start by separating urgent demand from planned work. A homeowner with a burst pipe searches and calls immediately. A homeowner considering a water heater replacement may compare reviews, prices, and financing for days. Your marketing should give each customer a clear way to find you, trust you, and book the next step.",
+      "Deciding how to grow a plumbing business starts with choosing which jobs you want more of. Separate urgent demand from planned work. A homeowner with a burst pipe searches and calls immediately. A homeowner considering a water heater replacement may compare reviews, prices, and financing for days. Your marketing should give each customer a clear way to find you, trust you, and book the next step.",
     sections: [
+      { heading: "Choose the jobs that can fill the next open slot", paragraphs: ["If your emergency line stays busy but your installation crew has room on Thursdays, publish a water heater replacement page with a request for a site visit. Ask for the town, current unit type and preferred day. Track visits that turn into completed installations separately from same-day repair calls."] },
       {
-        heading: "The Short Answer: Build a Plumbing Lead System",
+        heading: "How to get more leads for my plumbing business",
         paragraphs: [
           "More leads do not come from switching on every marketing channel at once. A dependable system combines visibility, trust, fast response, and measurement. First, make it easy for nearby homeowners to find you. Next, give them enough evidence to call. Then answer quickly and record whether the enquiry became a booked and completed job.",
           "For most plumbing companies, the strongest starting mix is a complete Google Business Profile, a consistent review process, referral and customer reactivation, high-intent search campaigns, and service pages that answer the questions homeowners ask before booking.",
@@ -391,7 +411,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "1. Improve Your Google Business Profile",
         paragraphs: [
           "Your Google Business Profile can introduce the company before a homeowner reaches your website. Keep the primary category, service area, opening hours, phone number, and services accurate. Add real photographs of technicians, vehicles, completed work, and the team rather than stock images.",
-          "Ask satisfied customers for an honest review soon after the job is completed. Reply to every review in a natural way, without repeating the same keyword-heavy response. Reviews help prospective customers judge reliability, while current photos and accurate hours prevent avoidable calls from being lost.",
+          "Ask customers for an honest review soon after the job is completed. Reply to every review in a natural way, without repeating the same keyword-heavy response. Reviews help prospective customers judge reliability, while current photos and accurate hours prevent avoidable calls from being lost.",
         ],
       },
       {
@@ -699,17 +719,18 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 3,
-    title: "Meta Ads vs Google Ads: Which Should Your HVAC Company Use?",
+    title: "Google Ads vs Facebook Ads for HVAC Companies",
     category: "Digital Marketing",
     author: "GetLeadLocal",
     date: "Sep 9, 2026",
     readTime: "7 min read",
     description:
       "A detailed comparison to help you choose the best advertising platform for your HVAC business.",
+    updated: "Dec 26, 2026",
     slug: "meta-vs-google-ads",
-    intro:
-      "HVAC companies often ask whether their next marketing dollar should go to Google Ads or Facebook and Instagram Ads. The honest answer is that they solve different problems — and understanding that difference is the key to spending your budget effectively.",
+    intro: "Google Ads vs Facebook Ads is a choice between reaching a customer searching for a repair now and introducing a planned service to a nearby homeowner. The right starting point depends on the work your HVAC team can schedule.",
     sections: [
+      { heading: "Compare completed jobs on the same basis", paragraphs: ["Suppose a $600 search campaign produces 12 calls and four completed repairs. A $600 Facebook campaign produces 30 forms and three completed tune-ups. That works out to $150 and $200 per completed job respectively. The forms looked cheaper, but you still need to compare job margins and cancellations. These numbers are illustrative."] },
       {
         heading: "How the Two Platforms Work Differently",
         paragraphs: [
@@ -740,6 +761,11 @@ export const BLOG_POSTS: BlogPost[] = [
           "The strongest HVAC marketing strategies don't choose one platform — they use Google Ads to capture people actively searching, and Meta Ads to remarket to those visitors and build awareness before the next emergency happens. Tracking both channels back to booked jobs, not just clicks, is what makes this combination work.",
         ],
       },
+    ],
+    relatedLinks: [
+      {"label":"SEO vs PPC","href":"/blog/seo-vs-ppc","description":"Compare organic and paid search for local jobs."},
+      {label: "Google Ads management", href: "/services/google-ads", description: "Plan coverage for local repair calls."},
+      {label: "Facebook and Instagram campaigns", href: "/services/meta-ads", description: "Promote planned maintenance and upgrades."},
     ],
     conclusion:
       "There's no universally correct answer — the right mix depends on your service area, seasonality, and growth goals. If you want a recommendation specific to your business, book a free strategy call and we'll map out a budget split that fits.",
@@ -887,4 +913,28 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export function getBlogPost(slug: string) {
   return BLOG_POSTS.find((post) => post.slug === slug);
+}
+
+// Article dates are calendar dates. Keep them stable across build server time zones.
+export function articleDate(date: string) {
+  return new Date(date + " 00:00:00 UTC");
+}
+
+// Editorial picks by stable post ID. New articles cannot displace trade-specific links.
+const relatedIds: Record<number, number[]> = {
+  1: [7, 8, 26], 2: [10, 12, 13], 3: [9, 26, 15],
+  4: [25, 6, 5], 5: [21, 4, 25], 6: [4, 25, 5],
+  7: [1, 8, 25], 8: [7, 1, 3], 9: [3, 12, 27],
+  10: [2, 24, 25], 11: [18, 25, 13], 12: [13, 27, 15],
+  13: [12, 23, 2], 14: [13, 25, 23], 15: [26, 24, 12],
+  16: [27, 12, 25], 17: [22, 25, 4], 18: [13, 23, 15],
+  19: [23, 24, 13], 20: [25, 21, 24], 21: [5, 12, 15],
+  22: [17, 13, 25], 23: [13, 12, 25], 24: [15, 23, 27],
+  25: [6, 18, 20], 26: [15, 27, 3], 27: [12, 26, 3],
+};
+
+export function relatedBlogPosts(post: BlogPost) {
+  const ids = relatedIds[post.id];
+  if (!ids) return BLOG_POSTS.filter(p => p.id !== post.id && p.category === post.category).slice(0,3);
+  return ids.map(id => BLOG_POSTS.find(p => p.id === id)).filter((p): p is BlogPost => !!p);
 }

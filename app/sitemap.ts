@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { articleDate, BLOG_POSTS } from "@/lib/blog-posts";
 import { INDUSTRIES, SITE_CONFIG } from "@/lib/constants";
 import { GOOGLE_ADS_PAGES } from "@/lib/google-ads-pages";
 import { LOCAL_AGENCY_PAGES } from "@/lib/local-agency-pages";
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${SITE_CONFIG.url}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: articleDate(post.updated ?? post.date),
   }));
 
   const guidePages: MetadataRoute.Sitemap = MARKETING_GUIDES.map((page) => ({

@@ -16,16 +16,16 @@ import {
 
 
 export const metadata = {
-  title: "Local SEO Services for Small Businesses",
+  title: "Affordable SEO Services for Local Businesses",
   description:
-    "Rank higher in Google local search and the Map Pack. Local SEO services designed to help your business get found by customers in your area.",
+    "Compare affordable SEO services for contractors, from Google Business Profile updates to service pages and tracking qualified local calls.",
   alternates: {
     canonical: "https://getleadlocal.com/services/local-seo",
   },
   openGraph: {
-    title: "Local SEO Services for Small Businesses | GetLeadLocal",
+    title: "Affordable SEO Services for Local Businesses | GetLeadLocal",
     description:
-      "Rank higher in Google local search and the Map Pack. Local SEO services designed to help your business get found by customers in your area.",
+      "Compare affordable SEO services for contractors, from Google Business Profile updates to service pages and tracking qualified local calls.",
     url: "https://getleadlocal.com/services/local-seo",
     type: "website",
     images: [
@@ -33,13 +33,13 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Local SEO Services for Small Businesses",
+        alt: "Affordable SEO Services for Local Businesses",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Local SEO Services for Small Businesses",
+    title: "Affordable SEO Services for Local Businesses",
     description:
       "Rank higher in Google local search and the Map Pack. Get found by customers in your area.",
     images: ["/og-image.png"],
@@ -115,7 +115,7 @@ const FAQS = [
   {
     question: "How long does Local SEO take to work?",
     answer:
-      "Most businesses start seeing improvements in 3-6 months. Timeline depends on competition, your current website status, and market. SEO is a long-term strategy, but results compound over time and provide sustainable lead generation.",
+      "Timing depends on your current website, local competition and the work needed. We start by recording calls and quote requests so you can compare results over time.",
   },
   {
     question: "What's the difference between Local SEO and regular SEO?",
@@ -145,17 +145,17 @@ export default function LocalSEOPage() {
       {/* Hero Section */}
       <section className="brand-service-hero bg-gradient-to-br from-green-50 via-white to-blue-50 py-16 md:py-24">
         <div className="container-max">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <FadeUp>
               <div className="inline-flex items-center gap-2 bg-green-500 px-4 py-2 rounded-full mb-6">
                 <MapPin className="w-4 h-4 text-white" />
                 <span className="text-sm font-semibold text-white">Local SEO Services</span>
               </div>
               <h1 className="text-5xl md:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-                Local SEO Services for Small Businesses
+                Affordable SEO Services for Local Businesses
               </h1>
               <p className="text-xl text-slate-600 mb-8 leading-relaxed">
-                Local SEO services for small businesses help nearby customers find the right number, the right service, and a reason to call. GetLeadLocal reviews your Google Business Profile and website, fixes unclear business details, and helps you see which searches bring enquiries.
+                Affordable SEO services start with the jobs you want to book and the towns your team can reach. GetLeadLocal reviews your Google Business Profile and website, fixes unclear business details, and helps you see which searches bring enquiries.
               </p>
               <p className="mb-6"><Link className="font-semibold underline" href="/seo-for-contractors">Explore SEO for contractors</Link></p>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -171,7 +171,7 @@ export default function LocalSEOPage() {
             <FadeUp delay={0.2}>
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-blue-500/10 rounded-2xl blur-3xl"></div>
-                <div className="brand-feature-panel relative bg-white rounded-2xl p-8 shadow-xl">
+                <div className="brand-feature-panel [overflow-wrap:anywhere] relative bg-white rounded-2xl p-8 shadow-xl">
                   <div className="space-y-6">
                     <div className="flex items-start gap-4">
                       <div className="p-3 bg-green-50 rounded-lg">
@@ -193,7 +193,7 @@ export default function LocalSEOPage() {
                           Organic Local Rankings
                         </h3>
                         <p className="text-sm text-slate-600">
-                          Rank for &quot;[service] near me&quot; and location searches
+                          Help visitors searching for a nearby contractor find the right service
                         </p>
                       </div>
                     </div>
@@ -204,7 +204,7 @@ export default function LocalSEOPage() {
                       <div>
                         <h3 className="font-semibold text-slate-900 mb-1">Sustainable Growth</h3>
                         <p className="text-sm text-slate-600">
-                          SEO results compound over time with no ad spend
+                          Review which search visits lead to calls, estimates and booked work
                         </p>
                       </div>
                     </div>
@@ -337,7 +337,7 @@ export default function LocalSEOPage() {
       {/* What's Included Section */}
       <section className="section-padding bg-slate-50">
         <div className="container-max">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <FadeUp>
               <div className="inline-flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full mb-6 w-fit">
                 <Clock className="w-4 h-4 text-green-600" />
@@ -370,6 +370,19 @@ export default function LocalSEOPage() {
         </div>
       </section>
 
+      <section className="container-max py-12">
+        <div className="card max-w-3xl p-7 space-y-5">
+          <h2 className="text-3xl font-bold">What to prioritize on a smaller SEO budget</h2>
+          <p>Start with one profitable service. If homeowners find your listing but never call, check the phone number, opening hours and mobile booking flow. If calls come from outside your territory, clarify your service area and review the pages customers used.</p>
+          <p>Our Growth package includes ongoing local SEO and Google Business Profile optimization at $597 USD per month alongside website and follow-up support. Ask which setup work and usage fees apply.</p>
+          <div className="flex gap-5 flex-wrap font-semibold underline">
+            <Link href="/pricing">Compare packages</Link>
+            <Link href="/foundation-repair-seo">Foundation repair SEO</Link>
+            <Link href="/blog/seo-vs-ppc">Compare SEO and PPC</Link>
+            <Link href="/grow">Take the free marketing check</Link>
+          </div>
+        </div>
+      </section>
       <GuideLinks category="seo" />
       {/* FAQ Section */}
       <section className="section-padding bg-white">
@@ -437,11 +450,6 @@ export default function LocalSEOPage() {
               areaServed: ["United States", "United Kingdom"],
               description:
                 "Local SEO services to help your business rank higher in Google local search and the Map Pack. Get found by customers in your area.",
-              offers: {
-                "@type": "Offer",
-                priceRange: "$1500-$5000",
-                priceCurrency: "USD",
-              },
             },
             {
               "@context": "https://schema.org",

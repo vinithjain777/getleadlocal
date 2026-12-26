@@ -82,7 +82,7 @@ export default function BlogPage() {
                     <div className="flex items-center gap-4 text-xs text-slate-600">
                       <div className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
-                        {post.date}
+                        {post.updated ? "Updated " + post.updated : post.date}
                       </div>
                       <span>{post.readTime}</span>
                     </div>

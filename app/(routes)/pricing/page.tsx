@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CALENDLY_URL } from "@/lib/constants";
 
 export const metadata = buildMetadata({
-  title: "Contractor Marketing Packages and Monthly Pricing",
+  title: "Digital Marketing Packages for Contractors",
   description: "Compare GetLeadLocal website, local SEO, and advertising packages for local service businesses.",
   url: "https://getleadlocal.com/pricing",
 });
@@ -27,8 +27,9 @@ export default function PricingPage() {
   return (
     <main className="container-max pt-28 pb-20 md:pt-36">
       <header className="max-w-3xl mb-12">
-        <h1 className="text-5xl font-bold mb-5">Simple, Transparent Monthly Pricing.</h1>
-        <p className="text-xl">Choose the website and marketing support that fits your business. We’ll discuss your goals and agree on the scope before you start.</p>
+        <h1 className="text-5xl font-bold mb-5">Digital Marketing Packages for Local Businesses</h1>
+        <p className="text-xl">Digital marketing packages start at $297 USD per month. Choose Starter for a website and enquiry forms, Growth for ongoing local SEO and follow-up, or Scale to add one managed advertising platform.</p>
+        <p className="mt-4">Already have a website? <Link className="underline font-semibold" href="/grow">Check where enquiries may be slipping away</Link> before choosing a plan.</p>
       </header>
       <div className="grid gap-6 lg:grid-cols-3">
         {plans.map((plan) => (
@@ -48,7 +49,13 @@ export default function PricingPage() {
         <h2 className="text-3xl font-bold">What to know before you choose</h2>
         <p>Prices are in US dollars. Advertising spend and applicable taxes are separate. Third-party messaging, calling, and software usage charges may apply. Work outside your package may require a separate quote.</p>
         <p>Results vary by market, competition, budget, and other factors. Ask about cancellation, setup fees, and website ownership before you commit. These terms will be provided in your proposal.</p>
-        <p>Already have a website? We can discuss what you need and whether your existing site fits the proposed work.</p>
+        <h2 className="text-3xl font-bold">What will the first month cost?</h2>
+        <p>For example, Scale at $997 plus an illustrative $800 media budget comes to $1,797 before taxes, any setup work and usage charges. Ask us to separate launch costs from the recurring total in your proposal.</p>
+        <ul className="space-y-3 font-semibold underline">
+          <li><Link href="/blog/how-much-does-local-seo-cost">Compare local SEO pricing and scope</Link></li>
+          <li><Link href="/blog/google-ads-agency-pricing">Understand Google Ads agency fees</Link></li>
+          <li><Link href="/marketing-automation-for-contractors">See how quote reminders work</Link></li>
+        </ul>
         <Link className="underline font-semibold" href="/contact">Ask a question about a package</Link>
       </section>
     </main>

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { FadeUp } from "@/components/animations";
 import { VisualPanel } from "@/components/visual-panel";
-import { BLOG_POSTS, getBlogPost } from "@/lib/blog-posts";
+import { articleDate, BLOG_POSTS, getBlogPost, relatedBlogPosts } from "@/lib/blog-posts";
 import { CALENDLY_URL, SITE_CONFIG } from "@/lib/constants";
 
 const CATEGORY_ICONS: Record<string, typeof Megaphone> = {
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   }
 
   const canonical = `${SITE_CONFIG.url}/blog/${post.slug}`;
-  const publishedTime = new Date(post.date).toISOString();
+  const publishedTime = articleDate(post.date).toISOString();
 
   return {
     title: post.title,
@@ -59,6 +59,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       url: canonical,
       type: "article",
       publishedTime,
+      modifiedTime: articleDate(post.updated ?? post.date).toISOString(),
       authors: [`${SITE_CONFIG.url}/about`],
     },
     twitter: {
@@ -78,9 +79,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const Icon = CATEGORY_ICONS[post.category] || Megaphone;
-  const relatedPosts = BLOG_POSTS.filter((candidate) => candidate.slug !== post.slug)
-    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
-    .slice(0, 3);
+  const relatedPosts = relatedBlogPosts(post);
   const canonical = `${SITE_CONFIG.url}/blog/${post.slug}`;
 
   return (
@@ -105,7 +104,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </Link>
             <div className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
-              {post.date}
+              {post.updated ? "Updated " + post.updated : post.date}
             </div>
             <div className="flex items-center gap-1">
               <Clock className="w-4 h-4" />
@@ -121,7 +120,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </FadeUp>
 
         <FadeUp>
-          <p className="text-xl text-slate-600 leading-relaxed mb-10">{post.intro}</p>
+          <p className="text-xl text-slate-600 leading-relaxed mb-5">{post.intro}</p>
+          <Link href="/grow" className="inline-flex items-center gap-2 font-bold underline underline-offset-4 mb-10">
+            Take the free 7-question marketing check <ArrowRight size={18} aria-hidden />
+          </Link>
         </FadeUp>
 
         {post.sections.map((section, idx) => (
@@ -147,11 +149,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </FadeUp>
         ))}
 
+        {post.source && (
+          <p className="mb-8 text-sm">
+            <a href={post.source.href} className="font-semibold underline">{post.source.label}</a>
+            {" "}· Checked {post.source.checked}
+          </p>
+        )}
         {post.relatedLinks && post.relatedLinks.length > 0 && (
           <FadeUp>
             <aside className="mb-10 rounded-2xl border border-primary-100 bg-primary-50/60 p-6">
               <h2 className="mb-5 text-2xl font-bold text-slate-900">
-                Continue Your Plumbing Plan
+                Next steps for your business
               </h2>
               <div className="space-y-4">
                 {post.relatedLinks.map((item) => (
@@ -203,7 +211,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="text-center bg-navy-900 rounded-2xl p-10 text-white">
             <h2 className="text-2xl md:text-3xl font-bold mb-3">Ready To Grow Your Business?</h2>
             <p className="text-slate-300 mb-6 max-w-xl mx-auto">
-              Book a free strategy call and we&apos;ll show you exactly how to generate more leads.
+              Tell us which jobs you want more of. We’ll review your service area, budget and next steps on a free strategy call.
             </p>
             <a
               href={CALENDLY_URL}
@@ -225,7 +233,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             "@type": "Article",
             headline: post.title,
             description: post.description,
-            datePublished: new Date(post.date).toISOString(),
+            dateModified: articleDate(post.updated ?? post.date).toISOString(),
+            datePublished: articleDate(post.date).toISOString(),
             mainEntityOfPage: canonical,
             author: {
               "@type": "Organization",
