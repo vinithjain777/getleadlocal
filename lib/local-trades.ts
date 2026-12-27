@@ -103,6 +103,10 @@ export const LOCAL_TRADES: LocalAgencyPage[] = [
       {
         heading: "Choose which crew needs work",
         copy: "Start with available equipment and the next two weeks of crew time. A day for routine pruning calls for a different offer from an opening for a large removal. Set a limit for new estimate visits.",
+        link: {
+          href: "/blog/how-to-get-tree-service-leads",
+          label: "Match new leads to open crew days",
+        },
       },
       {
         heading: "Compare immediate and ongoing demand",
@@ -236,6 +240,10 @@ export const LOCAL_TRADES: LocalAgencyPage[] = [
       {
         heading: "Map the divisions you actually operate",
         copy: "Write down which teams handle initial response, contents work and rebuilds. Mark work that goes to a referral partner. We use this map to decide what the site should promote and who receives each call.",
+        link: {
+          href: "/restoration-company-seo",
+          label: "Organize restoration services for local search",
+        },
       },
       {
         heading: "Choose the right action for each job",

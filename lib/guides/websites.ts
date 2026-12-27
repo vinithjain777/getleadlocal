@@ -47,12 +47,12 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
   },
   {
     slug: "website-packages-for-small-business",
-    keywords: ["website packages for small business", "website package for small business"],
+    keywords: ["website packages for small business", "website package for small business", "monthly web design packages"],
     title: "Website Packages for Small Business Owners Comparing Quotes",
     description:
       "Compare website proposals line by line, from copy and domain ownership to booking integrations, handover, and ongoing charges.",
     intro:
-      "Website packages for small business owners should tell you what happens when someone asks for a quote. With GetLeadLocal you can scope the pages, writing, booking, and follow-up in one proposal. Use the questions below to compare it with another offer.",
+      "Website packages for small business owners can involve a build fee, monthly payments or both. Monthly web design packages should spell out what you own at the end of the agreement. With GetLeadLocal you can scope the pages, writing, booking, and follow-up in one proposal. Use the questions below to compare it with another offer.",
     sections: [
       {
         heading: "Separate launch work from running costs",
@@ -64,6 +64,12 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
         heading: "Put acceptance criteria in the proposal",
         paragraphs: [
           "For a booking site, specify whether a request reserves a slot or asks someone to call back. Name the inbox or calendar that receives it. For a redesign, attach the list of URLs that must survive launch. Agree who supplies photos, who approves the copy, and who can export the site and contact records.",
+        ],
+      },
+      {
+        heading: "Compare monthly web design packages at the exit date",
+        paragraphs: [
+          "Suppose a subscription includes design at $180 per month for 24 months. That commits you to $4,320. A $2,000 build with $75 monthly care costs $3,800 over the same period. These are examples only. Ask both providers what it would cost to transfer the site, keep the domain and export leads after month twelve.",
         ],
       },
     ],
@@ -86,6 +92,7 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
       },
     ],
     related: [
+      "/lead-generation-website-design",
       "/website-and-content-writing-for-small-business",
       "/website-management-services-for-small-businesses",
     ],
@@ -168,6 +175,12 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
         heading: "Define what counts as an edit",
         paragraphs: [
           "Changing opening hours is a different job from rebuilding a booking flow. Give the provider examples of included changes, how you will submit them, and what needs a separate estimate. Ask for a record of each completed change and a test enquiry after changes that touch forms.",
+        ],
+      },
+      {
+        heading: "Set priorities before a problem happens",
+        paragraphs: [
+          "Ask for two response windows in your care agreement. A failed booking form needs an owner, a fallback phone number and a retest. A new project photo can wait for a scheduled edit. Give us your busiest booking hours and the tools your staff use so we can price that coverage separately from routine changes.",
         ],
       },
     ],
@@ -411,6 +424,12 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
           "Test the priority journeys on a staging copy. On launch day repeat the checks on the public domain, including old links, mobile menu, phone actions, form validation, confirmation, and inbox delivery. Give the owner access to the domain and a written route for reporting problems.",
         ],
       },
+      {
+        heading: "Request two versions of the quote",
+        paragraphs: [
+          "Ask us to price a focused improvement to your busiest service page alongside a full rebuild. Compare what each option does for customers on a phone, which systems must be reconnected and who checks the first live enquiry. Agree on a fallback if the booking system fails on launch day.",
+        ],
+      },
     ],
     example: {
       title: "A QR code on a work van",
@@ -431,6 +450,7 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
       },
     ],
     related: [
+      "/blog/website-redesign-cost",
       "/conversion-optimization-for-small-business-website",
       "/seo-checklist-for-local-small-business-websites",
     ],
@@ -529,6 +549,6 @@ export const WEBSITE_GUIDES: MarketingGuide[] = articles.map((article) => ({
   ...article,
   category: "websites",
   published: "2026-11-22",
-  updated: ["website-management-services-for-small-businesses", "website-redesign-for-small-business"].includes(article.slug) ? "2026-12-26" : "2026-11-26",
+  updated: ["website-packages-for-small-business", "website-management-services-for-small-businesses", "website-redesign-for-small-business"].includes(article.slug) ? "2026-12-26" : "2026-11-26",
   contactCta: "Discuss my website project",
 }));

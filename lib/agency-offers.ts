@@ -72,6 +72,7 @@ export const AGENCY_OFFERS: LocalAgencyPage[] = [
       {
         heading: "Answer the hardest question early",
         copy: "A homeowner may wonder whether a visit carries a fee, what area you cover or when a crew is available. Give us your actual terms so we can answer that question near the button.",
+        link: { href: "/blog/landing-page-design-cost", label: "Estimate landing page costs" },
       },
       {
         heading: "Connect the form to your office",
@@ -125,8 +126,9 @@ export const AGENCY_OFFERS: LocalAgencyPage[] = [
         },
       },
       {
-        heading: "Bring useful context into the CRM",
-        copy: "Preserve the service page and campaign source with the lead. Ask the office to record whether the customer was reachable, received an estimate and accepted the work. Keep customer details out of analytics event names.",
+        heading: "What lead generation website development includes",
+        copy: "We can connect your form to the CRM and save the service page and campaign source with each lead. Before launch, confirm that a test request creates one record and assigns a callback. Then simulate a failed delivery to check who gets alerted. Ask the office to record whether the customer was reachable, received an estimate and accepted the work. Keep customer details out of analytics event names.",
+        link: { href: "/blog/how-to-follow-up-with-leads", label: "Plan the first callback" },
       },
       {
         heading: "Select the smallest useful build",

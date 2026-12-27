@@ -1,3 +1,4 @@
+import { OWNER_GUIDES } from "./owner-guides";
 import { CONTRACTOR_ARTICLES } from "./contractor-articles";
 export interface BlogPostSection {
   heading: string;
@@ -23,6 +24,7 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...OWNER_GUIDES,
   ...CONTRACTOR_ARTICLES,
   {
     id: 22,
@@ -924,13 +926,16 @@ export function articleDate(date: string) {
 const relatedIds: Record<number, number[]> = {
   1: [7, 8, 26], 2: [10, 12, 13], 3: [9, 26, 15],
   4: [25, 6, 5], 5: [21, 4, 25], 6: [4, 25, 5],
-  7: [1, 8, 25], 8: [7, 1, 3], 9: [3, 12, 27],
+  7: [1, 8, 35], 8: [7, 1, 3], 9: [3, 12, 27],
   10: [2, 24, 25], 11: [18, 25, 13], 12: [13, 27, 15],
-  13: [12, 23, 2], 14: [13, 25, 23], 15: [26, 24, 12],
+  13: [12, 23, 2], 14: [30, 25, 23], 15: [26, 24, 12],
   16: [27, 12, 25], 17: [22, 25, 4], 18: [13, 23, 15],
-  19: [23, 24, 13], 20: [25, 21, 24], 21: [5, 12, 15],
+  19: [23, 24, 13], 20: [25, 21, 24], 21: [28, 12, 15],
   22: [17, 13, 25], 23: [13, 12, 25], 24: [15, 23, 27],
-  25: [6, 18, 20], 26: [15, 27, 3], 27: [12, 26, 3],
+  28: [21, 34, 5], 29: [25, 6, 4], 30: [14, 33, 29],
+  31: [12, 13, 27], 32: [26, 3, 15], 33: [30, 29, 24],
+  34: [5, 28, 26], 35: [7, 1, 12],
+  25: [29, 18, 20], 26: [15, 27, 3], 27: [12, 26, 3],
 };
 
 export function relatedBlogPosts(post: BlogPost) {

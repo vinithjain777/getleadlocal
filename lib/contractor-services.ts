@@ -17,6 +17,7 @@ export const CONTRACTOR_SERVICES: LocalAgencyPage[] = [
       {
         heading: "Give every new request an owner",
         copy: "For a roofing crew, a missed call during an installation could create a callback task for the office. An estimator sees the address, service requested and time of the first call. If nobody claims the task, a supervisor gets an internal reminder.",
+        link: { href: "/blog/how-to-follow-up-with-leads", label: "See sample callback messages" },
       },
       {
         heading: "Set up a quote reminder that stops",

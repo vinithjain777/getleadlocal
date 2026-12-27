@@ -1,3 +1,4 @@
+import { SPECIALTY_SERVICES } from "./specialty-services";
 import { TRADE_MARKETING } from "./trade-marketing";
 import { LOCAL_TRADES } from "./local-trades";
 import { AGENCY_OFFERS } from "./agency-offers";
@@ -21,6 +22,7 @@ export interface LocalAgencyPage {
 }
 
 export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
+  ...SPECIALTY_SERVICES,
   ...TRADE_MARKETING,
   ...LOCAL_TRADES,
   ...AGENCY_OFFERS,
@@ -94,7 +96,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     intro: "Remodeling lead generation should help your team meet homeowners whose projects fit your services and schedule. GetLeadLocal can plan campaigns around the rooms, budgets, and locations you want to serve.",
     action: "Discuss remodeling enquiries",
     sections: [
-      { heading: "Define a suitable project", copy: "Tell us your service area, preferred project size, and whether you handle kitchens, bathrooms, or full renovations. Share when your estimator can visit and when the crew could start." },
+      { heading: "Define a suitable project", copy: "Tell us your service area, preferred project size, and whether you handle kitchens, bathrooms, or full renovations. Share when your estimator can visit and when the crew could start.", link: { href: "/kitchen-remodeling-leads", label: "Compare kitchen project enquiries" } },
       { heading: "Show relevant completed work", copy: "Use real photographs and project details you have permission to share. Explain what your team did and the decisions the homeowner made, without suggesting every project will have the same cost or timeline.", link: { href: "/home-remodeling-marketing", label: "Plan marketing for home remodels" } },
       { heading: "Collect useful information", copy: "A request form can ask about the room, location, proposed work, and preferred contact method. Your team can discuss budget and schedule before deciding whether a site visit makes sense.", link: { href: "/bathroom-remodeling-marketing", label: "Qualify bathroom projects" } },
       { heading: "Choose how to reach customers", copy: "We can review local search pages or scope an advertising test for the service you want to grow. You approve the scope and budget before campaigns begin.", link: { href: "/google-ads-for-remodeling-companies", label: "Explore Google Ads for remodeling companies" } },
@@ -128,7 +130,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
       { heading: "Help a customer decide to contact you", copy: "We review whether your website explains your services, service area, and next step. With your permission, photographs of real work and clear project descriptions can help a homeowner understand what your company does.", link: { href: "/contractor-website-design", label: "Explore contractor website design" } },
       { heading: "Be present when local customers search", copy: "We can review your business listing and service pages for accurate contact details and useful information. Any local SEO work is scoped around your actual business and locations.", link: { href: "/seo-for-contractors", label: "See contractor SEO services" } },
       { heading: "Choose an advertising test", copy: "For a service you want to promote now, we can discuss a search or social advertising campaign. You approve the proposed work and advertising budget before a campaign starts.", link: { href: "/google-ads-for-contractors", label: "Explore Google Ads for contractors" } },
-      { heading: "Follow each enquiry to an outcome", copy: "Agree who answers calls and who follows up forms. Record the service, location, estimate, and outcome so you can see which enquiries turn into the work you want." },
+      { heading: "Follow each enquiry to an outcome", copy: "Agree who answers calls and who follows up forms. Record the service, location, estimate, and outcome so you can see which enquiries turn into the work you want.", link: { href: "/appliance-repair-leads", label: "See how repair bookings are qualified" } },
       { heading: "Agree on the scope and costs", copy: "Bring your website, service area, and recent examples of good jobs. We will discuss what to work on first, who will do it, and how the fee and any advertising spend are separated.", link: { href: "/pricing", label: "Review our monthly packages" } },
     ],
   },
@@ -139,7 +141,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     intro: "Roofing lead generation should bring your team requests it can inspect and estimate. GetLeadLocal can plan marketing around the roofing services you offer, the locations you cover, and the calls your office can answer.",
     action: "Discuss roofing enquiries",
     sections: [
-      { heading: "Define a useful roofing enquiry", copy: "Tell us the roof types, repair work, replacement projects, and travel radius you accept. Separate urgent leaks from planned replacements so your office can route each request appropriately." },
+      { heading: "Define a useful roofing enquiry", copy: "Tell us the roof types, repair work, replacement projects, and travel radius you accept. Separate urgent leaks from planned replacements so your office can route each request appropriately.", link: { href: "/commercial-roofing-leads", label: "Plan commercial roofing bids" } },
       { heading: "Show customers how to request an inspection", copy: "We review the page and business listing a homeowner sees before calling. Clear service details, real project photos, and a working phone number help customers understand what to do next." },
       { heading: "Plan a local search campaign", copy: "If you choose Google Ads, we can scope a campaign for the services and hours you select. We will discuss the advertising budget and review search terms that produce unsuitable calls.", link: { href: "/services/google-ads", label: "Explore Google Ads management" } },
       { heading: "Keep inspections and estimates moving", copy: "Record the location, inspection date, estimate value, and the next agreed follow-up. Give each open estimate an owner so it does not disappear during a busy week." },
@@ -184,7 +186,7 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     intro: "A landscaping marketing agency should know whether you want weekly maintenance contracts, planting work, or full garden transformations. GetLeadLocal can build a plan around the work your team wants to take and the customers you can serve.",
     action: "Discuss my landscaping marketing plan",
     sections: [
-      { heading: "Choose your project mix", copy: "Tell us whether your crews have space for recurring maintenance or larger installations. Include your minimum job size and service radius so the enquiry process can collect information your estimator needs." },
+      { heading: "Choose your project mix", copy: "Tell us whether your crews have space for recurring maintenance or larger installations. Include your minimum job size and service radius so the enquiry process can collect information your estimator needs.", link: { href: "/blog/how-to-get-lawn-care-customers", label: "Fill openings on a mowing route" } },
       { heading: "Show the work customers can request", copy: "Use photographs of completed work you have permission to share. Explain the services you provided, the site conditions, and what the customer can expect during an estimate." },
       { heading: "Reach people searching locally", copy: "We can review the business listing and service pages customers see when searching for landscaping. Confirm the towns, hours, services, and contact details your business actually supports.", link: { href: "/landscaping-seo-company", label: "Explore landscaping SEO" } },
       { heading: "Make a site visit easy to arrange", copy: "A form can ask for the property location, project type, and preferred contact method. Your office can use those details to decide whether a site visit is the right next step." },
@@ -229,10 +231,10 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
     intro: "SEO for contractors starts with the jobs and locations your business wants to serve. GetLeadLocal can review your website and business listing, then propose practical changes to help nearby customers find your services and contact your team.",
     action: "Request a contractor SEO review",
     sections: [
-      { heading: "Choose the jobs you want to grow", copy: "Tell us which services your crews have capacity for and where you can work profitably. A plumbing company may want more planned water heater replacements while its emergency schedule is already full. Those goals shape which pages to review first." },
+      { heading: "Choose the jobs you want to grow", copy: "Tell us which services your crews have capacity for and where you can work profitably. A plumbing company may want more planned water heater replacements while its emergency schedule is already full. Those goals shape which pages to review first.", link: { href: "/pool-company-seo", label: "See how pool companies plan route coverage" } },
       { heading: "Make service pages useful to customers", copy: "We look for the questions a customer needs answered before requesting an estimate. Service details, genuine project photos, and clear contact options can help visitors understand whether your business is a fit.", link: { href: "/locksmith-seo", label: "See how locksmiths can explain emergency callouts" } },
       { heading: "Keep your business listing accurate", copy: "We review your Google Business Profile for accurate hours, contact information, services, and service area. Any changes depend on your actual business information and Google’s eligibility rules.", link: { href: "/google-business-profile-optimization-service", label: "Explore business profile optimization" } },
-      { heading: "Find technical issues that block customers", copy: "We check whether important pages load on phones, whether their titles describe the work, and whether search engines can reach them. We also look for a working route from the service page to your phone or form." },
+      { heading: "Find technical issues that block customers", copy: "We check whether important pages load on phones, whether their titles describe the work, and whether search engines can reach them. We also look for a working route from the service page to your phone or form.", link: { href: "/garage-door-seo", label: "Review a garage door repair call path" } },
       { heading: "Review calls through to booked work", copy: "Your team can record which calls came from search, whether they were within your service area, and whether they booked. We use that feedback to choose the next improvement instead of judging the work only by visits." },
       { heading: "Discuss the scope and monthly cost", copy: "The Growth package includes ongoing local SEO and Google Business Profile optimization. Ask us what the work would cover for your business and what information we need from you before recommending a plan.", link: { href: "/pricing", label: "Review monthly packages" } },
     ],

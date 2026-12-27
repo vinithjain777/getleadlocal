@@ -41,7 +41,7 @@ export const WEBSITE_ADVERTISING_PAGES: LocalAgencyPage[] = [
       { heading: "Choose a specific offer", copy: "Tell us which service you want to promote, the area you serve, and the appointments your team can handle." },
       { heading: "Use accurate creative", copy: "Share genuine images and information you have permission to use. Describe the offer accurately and confirm the scope with each customer." },
       { heading: "Plan the contact route", copy: "A form can ask for the service, location, and contact details your office needs to follow up." },
-      { heading: "Agree on costs", copy: "You approve the management scope and advertising budget. Results depend on your market, offer, budget, and follow-up." },
+      { heading: "Agree on costs", copy: "You approve the management scope and advertising budget. Results depend on your market, offer, budget, and follow-up.", link: { href: "/blog/facebook-ads-management-pricing", label: "Compare Facebook ad management fees" } },
       { heading: "Track suitable enquiries", copy: "Record requests, appointments, quotes, and booked work. Review results after customers have had time to make a decision." },
       { heading: "Discuss a campaign", copy: "Share your website, service area, and response capacity. We will explain the proposed scope and fees.", link: { href: "/services/meta-ads", label: "Explore Facebook and Instagram ads" } },
     ],

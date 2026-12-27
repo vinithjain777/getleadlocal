@@ -13,6 +13,7 @@ export const TRADE_MARKETING: LocalAgencyPage[] = [
       {
         heading: "Which projects should fill your calendar?",
         copy: "Show us the last three jobs you would happily do again. A crew that can take one whole-floor renovation in spring needs a different campaign from a crew with room for smaller updates every week.",
+        link: { href: "/home-remodeling-seo", label: "Plan organic search for renovations" },
       },
       {
         heading: "Show the decisions behind a finished room",

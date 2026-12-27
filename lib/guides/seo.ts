@@ -121,7 +121,7 @@ export const SEO_GUIDES: MarketingGuide[] = [
           "Give each genuine practice a useful location page with directions, practitioners, and its own booking information. Link shared service explanations to the locations that actually offer them.",
       },
     ],
-    related: ["/facebook-ads-for-dentists", "/google-ads-for-dentists", "/seo-for-orthodontists"],
+    related: ["/blog/dental-seo-cost", "/facebook-ads-for-dentists", "/google-ads-for-dentists", "/seo-for-orthodontists"],
   },
   {
     slug: "seo-for-electricians",
@@ -244,6 +244,7 @@ export const SEO_GUIDES: MarketingGuide[] = [
       },
     ],
     related: [
+      "/blog/plumbing-seo-cost",
       "/industries/plumbing",
       "/blog/how-to-get-more-plumbing-leads",
       "/blog/facebook-ads-for-plumbers",
