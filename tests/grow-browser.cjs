@@ -161,12 +161,12 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
     await click(/Book My Free Strategy/);
     assert(
       (await p.locator("iframe").getAttribute("src")).startsWith(
-        "https://calendly.com/vinithjain02/30min?"
+        "https://calendly.com/vinithjain02/getleadlocal?"
       )
     );
     assert.equal(
       await p.locator("dialog a").getAttribute("href"),
-      "https://calendly.com/vinithjain02/30min"
+      "https://calendly.com/vinithjain02/getleadlocal"
     );
     await click(/Close/);
     const events = await p.evaluate(() => window.events);
@@ -196,6 +196,33 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
     }
     await p.waitForLoadState("networkidle");
     assert.equal(tags, 6);
+    for (const path of ["/blog/angi-vs-thumbtack", "/industries/hvac"]) {
+      await p.goto(base + path, { waitUntil: "networkidle" });
+      await size(320);
+      await p.locator('a[aria-haspopup="dialog"]').first().click();
+      const dialog = p.locator("dialog[open]");
+      await dialog.frameLocator("iframe").getByText("Mock calendar").waitFor();
+      assert.deepEqual(await p.evaluate(() => window.events), ["booking_button_clicked"]);
+      const calendar = p.frames().find((frame) =>
+        frame.url().startsWith("https://calendly.com/vinithjain02/getleadlocal?")
+      );
+      assert(calendar);
+      // A repeated confirmation for the same booking must only count once.
+      await calendar.evaluate((origin) => {
+        const confirmation = {
+          event: "calendly.event_scheduled",
+          payload: { event: { uri: "mock-booking" } },
+        };
+        parent.postMessage(confirmation, origin);
+        parent.postMessage(confirmation, origin);
+      }, base);
+      await p.waitForFunction(() => window.events.includes("appointment_booked"));
+      await dialog.getByText("Close").click();
+      assert.deepEqual(await p.evaluate(() => window.events), [
+        "booking_button_clicked",
+        "appointment_booked",
+      ]);
+    }
     console.log("Errors", errors);
     assert.equal(errors.length, 0);
     console.log("Browser checks passed");

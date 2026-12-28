@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   image: "/og-image.png",
 };
 
-export const CALENDLY_URL = "https://calendly.com/vinithjain02/30min";
+export const CALENDLY_URL = "https://calendly.com/vinithjain02/getleadlocal";
 
 export const NAVIGATION = [
   { label: "Home", href: "/" },

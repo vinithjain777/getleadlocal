@@ -30,6 +30,7 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
       },
     ],
     resources: [
+      { label: "Plumbing lead generation services", href: "/plumbing-lead-generation-services" },
       { label: "How to get more plumbing leads", href: "/blog/how-to-get-more-plumbing-leads" },
       { label: "Facebook ads for plumbers", href: "/blog/facebook-ads-for-plumbers" },
       { label: "Google Ads for plumbers", href: "/google-ads-for-plumbers" },
@@ -64,9 +65,9 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
     title: "Flooring Leads for Installation and Refinishing Contractors",
     introduction:
       "Flooring leads are useful when the property, material, and installation date fit your crew. Tell GetLeadLocal which jobs you want to quote. We can promote your flooring business locally and send measure requests to your showroom or estimator.",
-    heading: "A Flooring Strategy Organized by Project",
+    heading: "Which flooring jobs should reach your estimator?",
     overview:
-      "Hardwood, tile, carpet, vinyl, refinishing, and specialty coatings each have different margins and customer questions. Clear separation improves both relevance and lead qualification.",
+      "Suppose your installers have room for two whole-floor replacements next month. We can show a recent project, explain whether you supply the material and send the estimator a brief with room count, existing flooring and move-in date. Measure appointments and signed projects tell us which enquiries deserve more budget.",
     priorities: [
       {
         title: "Material-specific demand",
@@ -84,7 +85,12 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
           "Use relevant project examples and explain preparation, installation, and care expectations.",
       },
     ],
-    resources: [{ label: "Google Ads for epoxy flooring", href: "/google-ads-for-epoxy-flooring" }],
+    resources: [
+      { label: "Get a flooring lead generation plan", href: "/flooring-lead-generation-service" },
+      { label: "Commercial flooring bids", href: "/commercial-flooring-leads" },
+      { label: "Compare contractor lead providers", href: "/blog/best-lead-generation-companies-for-contractors" },
+      { label: "Google Ads for epoxy flooring", href: "/google-ads-for-epoxy-flooring" },
+    ],
   },
   construction: {
     introduction:
@@ -115,9 +121,9 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
     title: "HVAC Lead Generation for Heating and Cooling Contractors",
     introduction:
       "HVAC lead generation starts with your dispatch board. Tell us which towns you cover, when someone can answer, and whether you need repairs, replacements, or maintenance visits. GetLeadLocal can manage campaigns around the calls your team can book.",
-    heading: "HVAC Marketing That Adapts to Demand",
+    heading: "Fill open installation dates without overloading dispatch",
     overview:
-      "No-cooling calls require a different response from system-replacement research or maintenance-plan promotion. Each journey gets its own message, landing page, and measurement.",
+      "When your repair vans are booked but an installation crew has openings, we can focus the campaign on replacement estimates. A homeowner can request a survey by ZIP code and preferred day. Dispatch confirms availability, then records whether the survey became a signed installation.",
     priorities: [
       {
         title: "Repair response",
@@ -127,7 +133,7 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
       {
         title: "Replacement leads",
         description:
-          "Provide clear estimate and financing paths for homeowners researching a new system.",
+          "Show what a replacement survey includes and ask when the homeowner wants the new system installed.",
       },
       {
         title: "Seasonal control",
@@ -135,6 +141,9 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
       },
     ],
     resources: [
+      { label: "Compare HVAC lead providers", href: "/best-hvac-lead-generation-companies" },
+      { label: "Plan HVAC search visibility", href: "/hvac-seo-lead-generation" },
+      { label: "Estimate the cost per booked job", href: "/blog/lead-generation-pricing" },
       { label: "Google Ads for HVAC", href: "/google-ads-for-hvac" },
       { label: "Meta Ads vs Google Ads for HVAC", href: "/blog/meta-vs-google-ads" },
     ],

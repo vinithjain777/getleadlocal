@@ -1,9 +1,9 @@
+import { Calendar as BookingCalendar } from "@/app/grow/extras";
 import { FadeUp } from "@/components/animations";
 import { INDUSTRIES, SERVICES, SITE_CONFIG } from "@/lib/constants";
 import * as Icons from "lucide-react";
 import { VisualPanel } from "@/components/visual-panel";
 import type { LucideIcon } from "lucide-react";
-import { CALENDLY_URL } from "@/lib/constants";
 import { INDUSTRY_CONTENT } from "@/lib/industry-content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -108,14 +108,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
                 {industryContent?.introduction ||
                   `${industry.description}. We create focused campaigns that connect ${industry.name.toLowerCase()} businesses with local customers who are ready to enquire.`}
               </p>
-              <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-flex gap-2"
-              >
-                Book Your Free Strategy Call
-              </a>
+              <BookingCalendar linkLabel="Book Your Free Strategy Call" />
             </div>
           </FadeUp>
 
@@ -279,14 +272,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
               Let&apos;s discuss a custom strategy tailored to your {industry.name?.toLowerCase()}{" "}
               business.
             </p>
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              Get Your Free Strategy
-            </a>
+            <BookingCalendar linkLabel="Get Your Free Strategy" />
           </div>
         </FadeUp>
       </div>

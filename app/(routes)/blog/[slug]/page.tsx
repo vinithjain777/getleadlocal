@@ -1,3 +1,4 @@
+import { Calendar as BookingCalendar } from "@/app/grow/extras";
 import { RelatedMarketingGuides } from "@/components/related-marketing-guides";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -14,7 +15,7 @@ import {
 import { FadeUp } from "@/components/animations";
 import { VisualPanel } from "@/components/visual-panel";
 import { articleDate, BLOG_POSTS, getBlogPost, relatedBlogPosts } from "@/lib/blog-posts";
-import { CALENDLY_URL, SITE_CONFIG } from "@/lib/constants";
+import { SITE_CONFIG } from "@/lib/constants";
 
 const CATEGORY_ICONS: Record<string, typeof Megaphone> = {
   "Google Ads": Megaphone,
@@ -80,6 +81,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const Icon = CATEGORY_ICONS[post.category] || Megaphone;
   const relatedPosts = relatedBlogPosts(post);
+  const sources = post.sources ?? (post.source ? [post.source] : []);
   const canonical = `${SITE_CONFIG.url}/blog/${post.slug}`;
 
   return (
@@ -126,6 +128,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Link>
         </FadeUp>
 
+        {post.comparison && (
+          <section className="mb-12" aria-labelledby="compare-options">
+            <h2 id="compare-options" className="text-2xl font-bold mb-5">Compare your options</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {post.comparison.map(({ option, fit, check }) => (
+                <div key={option} className="rounded-xl border-2 border-navy-900 bg-white p-5">
+                  <h3 className="text-xl font-bold mb-2">{option}</h3>
+                  <p className="mb-3">{fit}</p>
+                  <p className="text-sm leading-relaxed border-t pt-3">{check}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
         {post.sections.map((section, idx) => (
           <FadeUp key={idx}>
             <div className="mb-10">
@@ -149,11 +165,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </FadeUp>
         ))}
 
-        {post.source && (
-          <p className="mb-8 text-sm">
-            <a href={post.source.href} className="font-semibold underline">{post.source.label}</a>
-            {" "}· Checked {post.source.checked}
-          </p>
+        {sources.length > 0 && (
+          <aside className="mb-8 text-sm" aria-label="Sources">
+            <h2 className="font-bold mb-2">Sources</h2>
+            <ul className="space-y-2">
+              {sources.map(({ href, label, checked }) => (
+                <li key={href}>
+                  <a href={href} className="font-semibold underline">{label}</a>
+                  {" "}· Checked {checked}
+                </li>
+              ))}
+            </ul>
+          </aside>
         )}
         {post.relatedLinks && post.relatedLinks.length > 0 && (
           <FadeUp>
@@ -208,19 +231,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </FadeUp>
 
         <FadeUp>
-          <div className="text-center bg-navy-900 rounded-2xl p-10 text-white">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">Ready To Grow Your Business?</h2>
+          <div className="text-center bg-navy-900 rounded-2xl p-5 sm:p-10 text-white">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">{post.callLabel ?? "Ready To Grow Your Business?"}</h2>
             <p className="text-slate-300 mb-6 max-w-xl mx-auto">
               Tell us which jobs you want more of. We’ll review your service area, budget and next steps on a free strategy call.
             </p>
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              Book Your Free Strategy Call
-            </a>
+            <BookingCalendar linkLabel="Book Your Free Strategy Call" />
           </div>
         </FadeUp>
       </div>

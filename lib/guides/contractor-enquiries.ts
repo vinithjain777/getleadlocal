@@ -60,6 +60,7 @@ export const CONTRACTOR_GUIDES: MarketingGuide[] = [
   },
   {
     slug: "plumbing-lead-generation-services",
+    updated: "2026-12-28",
     category: "lead-generation",
     published: "2026-11-26",
     keywords: [
@@ -83,6 +84,7 @@ export const CONTRACTOR_GUIDES: MarketingGuide[] = [
       {
         heading: "Decide what you are paying for",
         paragraphs: [
+          "For example, suppose a shop spends $600 on management and $900 on ads. Thirty requests cost $50 each. If ten become completed plumbing jobs, each costs $150 to acquire. Compare that with what each job leaves after parts, technician time and travel. These numbers illustrate the calculation.",
           "A plumbing lead generation service may sell individual contacts or manage advertising for your own business. GetLeadLocal offers campaign management. Before launch, we agree on the work, explain media spend separately from our fee, and check where calls and forms go. When comparing quotes, ask who owns the account and whether the same enquiry can go to another plumber.",
         ],
       },
@@ -118,6 +120,8 @@ export const CONTRACTOR_GUIDES: MarketingGuide[] = [
     ],
     related: [
       "/industries/plumbing",
+      "/blog/lead-generation-pricing",
+      "/blog/facebook-ads-for-plumbers",
       "/google-ads-for-plumbers",
       "/local-seo-for-plumbers",
       "/blog/how-to-get-more-plumbing-leads",

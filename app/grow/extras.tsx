@@ -42,7 +42,7 @@ export function track(event: EventName, step?: number) {
   );
 }
 
-export function Calendar({ sticky = false }: { sticky?: boolean }) {
+export function Calendar({ sticky = false, linkLabel }: { sticky?: boolean; linkLabel?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [open, setOpen] = useState(false);
@@ -75,10 +75,28 @@ export function Calendar({ sticky = false }: { sticky?: boolean }) {
   };
   return (
     <>
-      <button className={sticky ? "go-btn" : "go-text"} onClick={launch}>
-        {sticky ? "Book My Free Strategy Call" : "Book a Free Strategy Call"}{" "}
-        {sticky ? <ArrowRight /> : <ArrowUpRight size={17} />}
-      </button>
+      {linkLabel ? (
+        <a
+          href={CALENDLY_URL}
+          aria-haspopup="dialog"
+          className="btn-primary max-w-full whitespace-normal"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !dialog.current?.showModal)
+              return;
+            e.preventDefault();
+            launch();
+          }}
+        >
+          {linkLabel}
+        </a>
+      ) : (
+        <button className={sticky ? "go-btn" : "go-text"} onClick={launch}>
+          {sticky ? "Book My Free Strategy Call" : "Book a Free Strategy Call"}{" "}
+          {sticky ? <ArrowRight /> : <ArrowUpRight size={17} />}
+        </button>
+      )}
       {sticky && (
         <div className="go-sticky">
           <button className="go-btn" onClick={launch}>
@@ -87,9 +105,15 @@ export function Calendar({ sticky = false }: { sticky?: boolean }) {
           </button>
         </div>
       )}
-      <dialog aria-label="Book a free strategy call" ref={dialog} onClose={() => setOpen(false)}>
-        <div>
+      <dialog
+        className="m-auto w-full max-w-[840px] max-h-[96dvh] rounded-2xl border-2 border-navy-900 bg-white text-navy-900 backdrop:bg-black/60"
+        aria-label="Book a free strategy call"
+        ref={dialog}
+        onClose={() => setOpen(false)}
+      >
+        <div className="flex justify-between gap-3 px-3 py-2 text-sm font-semibold">
           <a
+            className="inline-flex items-center gap-1 underline"
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -101,6 +125,7 @@ export function Calendar({ sticky = false }: { sticky?: boolean }) {
         </div>
         {open && (
           <iframe
+            className="w-full h-[78dvh] border-0"
             title="Choose a time on Calendly"
             ref={frame}
             src={

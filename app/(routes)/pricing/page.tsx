@@ -53,6 +53,7 @@ export default function PricingPage() {
         <p>For example, Scale at $997 plus an illustrative $800 media budget comes to $1,797 before taxes, any setup work and usage charges. Ask us to separate launch costs from the recurring total in your proposal.</p>
         <ul className="space-y-3 font-semibold underline">
           <li><Link href="/blog/how-much-does-local-seo-cost">Compare local SEO pricing and scope</Link></li>
+          <li><Link href="/blog/lead-generation-pricing">Compare lead costs per completed job</Link></li>
           <li><Link href="/blog/google-ads-agency-pricing">Understand Google Ads agency fees</Link></li>
           <li><Link href="/marketing-automation-for-contractors">See how quote reminders work</Link></li>
         </ul>

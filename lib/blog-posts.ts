@@ -1,5 +1,8 @@
+import { BUYER_GUIDES } from "./buyer-guides";
 import { OWNER_GUIDES } from "./owner-guides";
 import { CONTRACTOR_ARTICLES } from "./contractor-articles";
+interface ArticleSource { label: string; href: string; checked: string }
+
 export interface BlogPostSection {
   heading: string;
   paragraphs: string[];
@@ -13,7 +16,10 @@ export interface BlogPost {
   author: string;
   date: string;
   updated?: string;
-  source?: { label: string; href: string; checked: string };
+  source?: ArticleSource;
+  sources?: ArticleSource[];
+  comparison?: { option: string; fit: string; check: string }[];
+  callLabel?: string;
   readTime: string;
   description: string;
   slug: string;
@@ -24,6 +30,7 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...BUYER_GUIDES,
   ...OWNER_GUIDES,
   ...CONTRACTOR_ARTICLES,
   {
@@ -490,17 +497,33 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 8,
-    title: "Facebook Ads for Plumbers Who Want More Installation Enquiries",
+    title: "Facebook Ads for Plumbers That Bring in Estimate Requests",
     category: "Plumbing Marketing",
     author: "GetLeadLocal",
     date: "Oct 10, 2026",
-    readTime: "9 min read",
+    updated: "2026-12-28",
+    callLabel: "Plan my plumbing ad campaign",
+    readTime: "5 min read",
     description:
-      "See how GetLeadLocal can promote the plumbing jobs you want, collect estimate requests, and help your dispatcher follow up.",
+      "See a sample water heater ad, a dispatcher callback and the cost per booked job. Plan Facebook ads around the installations your plumbers can take.",
     slug: "facebook-ads-for-plumbers",
     intro:
-      "Plumbing ads for Facebook can introduce your water heater installations or maintenance visits to homeowners before they need an emergency repair. Tell GetLeadLocal which jobs your crew has room for. We can build the ads, ask for the area and job details, and send estimate requests to your dispatcher.",
+      "Facebook ads for plumbers can introduce your water heater installations or maintenance visits to homeowners before they need an emergency repair. Tell GetLeadLocal which jobs your crew has room for. We can build the ads, ask for the area and job details, and send estimate requests to your dispatcher.",
     sections: [
+      {
+        heading: "Plumbing ads for Facebook with a clear offer",
+        paragraphs: [
+          "Here is a sample ad for a shop with two open installation dates. ?Thinking about replacing your water heater before winter? Our team has two estimate openings in Westfield this Thursday. Tell us your ZIP code and tank size if known. We?ll call to confirm a time and explain what the estimate covers.?",
+          "Use the dates and neighborhoods your crew can actually cover. Pair the message with a photo you have permission to use from a comparable job. Remove the availability claim once the openings fill.",
+        ],
+      },
+      {
+        heading: "What are plumber Facebook leads worth?",
+        paragraphs: [
+          "Imagine you spend $500 on ads and $250 on campaign management. Fifteen requests cost $50 each. If six people attend estimates and three buy installations, you spent $125 per attended estimate and $250 per installation. Check how much each installation contributes after equipment and labor before raising spend.",
+          "If the gaps are between request and estimate, listen to the first question dispatch asks. Try ?You asked about replacing a water heater in Westfield. Is your current unit still working, and would Thursday morning or afternoon suit you for an estimate?? Route urgent repairs separately.",
+        ],
+      },
       {
         heading: "Do Facebook Ads Work for Plumbing Companies?",
         paragraphs: [
@@ -926,15 +949,18 @@ export function articleDate(date: string) {
 const relatedIds: Record<number, number[]> = {
   1: [7, 8, 26], 2: [10, 12, 13], 3: [9, 26, 15],
   4: [25, 6, 5], 5: [21, 4, 25], 6: [4, 25, 5],
-  7: [1, 8, 35], 8: [7, 1, 3], 9: [3, 12, 27],
+  7: [1, 8, 35], 8: [44, 32, 7], 9: [3, 12, 27],
   10: [2, 24, 25], 11: [18, 25, 13], 12: [13, 27, 15],
-  13: [12, 23, 2], 14: [30, 25, 23], 15: [26, 24, 12],
+  13: [12, 23, 2], 14: [30, 25, 23], 15: [41, 42, 36],
   16: [27, 12, 25], 17: [22, 25, 4], 18: [13, 23, 15],
   19: [23, 24, 13], 20: [25, 21, 24], 21: [28, 12, 15],
-  22: [17, 13, 25], 23: [13, 12, 25], 24: [15, 23, 27],
+  22: [17, 13, 25], 23: [39, 43, 25], 24: [38, 40, 36],
   28: [21, 34, 5], 29: [25, 6, 4], 30: [14, 33, 29],
   31: [12, 13, 27], 32: [26, 3, 15], 33: [30, 29, 24],
   34: [5, 28, 26], 35: [7, 1, 12],
+  36: [38, 41, 42], 37: [39, 29, 41], 38: [24, 37, 40],
+  39: [37, 38, 43], 40: [24, 38, 41], 41: [15, 26, 32],
+  42: [36, 41, 29], 43: [39, 41, 30], 44: [8, 32, 29],
   25: [29, 18, 20], 26: [15, 27, 3], 27: [12, 26, 3],
 };
 
