@@ -1,4 +1,6 @@
 "use client";
+import { leadSource } from "@/lib/lead-source";
+import { track } from "@/app/grow/extras";
 import { WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms";
 
 import { useState } from "react";
@@ -47,6 +49,7 @@ export function ContactForm({ websiteProject = false, service }: {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
+          ...leadSource(),
           name: data.name,
           business: data.business,
           website: data.website || "Not provided",
@@ -62,7 +65,8 @@ export function ContactForm({ websiteProject = false, service }: {
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success === true) {
+        track("generate_lead");
         setSubmitted(true);
         reset();
         setTimeout(() => setSubmitted(false), 5000);
@@ -233,7 +237,7 @@ export function ContactForm({ websiteProject = false, service }: {
             </button>
 
             <p className="text-xs text-slate-600 text-center">
-              We respect your privacy. Your information is safe with us.
+              We use your details and visit source to respond to your request.
             </p>
           </form>
         )}

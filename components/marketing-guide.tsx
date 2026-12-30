@@ -147,6 +147,28 @@ export function MarketingGuidePage({ guide }: { guide: MarketingGuide }) {
                 ))}
               </section>
             ))}
+            {guide.slug === "best-website-design-agencies-for-small-businesses" && (
+              <figure className="mb-12">
+                <figcaption className="mb-5 font-semibold">Two homepage concepts for fictional businesses</figcaption>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="rounded-2xl bg-white p-5 border-2 border-current">
+                    <p className="font-bold tracking-wide text-sm">HILL STREET CYCLES</p>
+                    <p className="text-2xl font-bold mt-6">Repairs while you shop</p>
+                    <p className="mt-3">Tue–Sat · 9 am to 5 pm<br />18 Hill Street · Parking behind the shop</p>
+                    <p className="mt-3">We service bikes bought elsewhere. Bring yours to the workshop entrance.</p>
+                    <span className="mt-5 inline-block bg-lime-200 rounded-lg px-3 py-2 font-bold">Get directions ↗</span>
+                  </div>
+                  <div className="rounded-2xl bg-orange-100 border-2 border-current p-5">
+                    <p className="font-bold tracking-wide text-sm">OAK LANE FLOORS</p>
+                    <p className="text-2xl font-bold mt-6">New floors in a furnished home?</p>
+                    <p className="mt-3">We measure the rooms and list removal, preparation and fitting separately.</p>
+                    <p className="mt-3">Tell us your ZIP code and which rooms need work.</p>
+                    <span className="mt-5 inline-block bg-white rounded-lg px-3 py-2 font-bold">Request a measure ↗</span>
+                  </div>
+                </div>
+                <p className="mt-4 text-sm">These are static design sketches. The shop needs foot traffic. The installer needs enough detail to schedule a visit.</p>
+              </figure>
+            )}
             <section id="example" className="card guide-example mb-12 scroll-mt-28">
               <p className="text-xs font-bold uppercase tracking-wider mb-3">
                 Illustrative plan — not client results

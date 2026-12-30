@@ -30,6 +30,8 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
       },
     ],
     resources: [
+      { label: "Compare plumbing marketing options", href: "/plumbing-marketing-agency" },
+      { label: "Commercial plumbing leads", href: "/commercial-plumbing-leads" },
       { label: "Plumbing lead generation services", href: "/plumbing-lead-generation-services" },
       { label: "How to get more plumbing leads", href: "/blog/how-to-get-more-plumbing-leads" },
       { label: "Facebook ads for plumbers", href: "/blog/facebook-ads-for-plumbers" },
@@ -72,7 +74,7 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
       {
         title: "Material-specific demand",
         description:
-          "Match ads and pages to the flooring types and installation services you provide.",
+          "If you only install flooring you supply, put that detail beside the estimate button. It saves a customer with a garage full of planks a wasted call.",
       },
       {
         title: "Project qualification",
@@ -82,7 +84,7 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
       {
         title: "Visual proof",
         description:
-          "Use relevant project examples and explain preparation, installation, and care expectations.",
+          "Show the transition between two rooms. Explain whether the quote included lifting old carpet, moving furniture and trimming doors. Buyers comparing two prices need those details.",
       },
     ],
     resources: [
@@ -133,11 +135,11 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
       {
         title: "Replacement leads",
         description:
-          "Show what a replacement survey includes and ask when the homeowner wants the new system installed.",
+          "A caller asks for a price on a second system. Ask which rooms they want to serve, when they need the work done and who can attend the survey. Give them a visit window.",
       },
       {
         title: "Seasonal control",
-        description: "Adjust geography, scheduling, and budgets as weather and capacity change.",
+        description: "Agree on a pause rule with dispatch. For example, if all remaining repair appointments fill by noon, pause same-day repair ads and keep next-week replacement surveys open.",
       },
     ],
     resources: [
@@ -149,8 +151,9 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
     ],
   },
   electrical: {
+    title: "Lead Generation for Electricians With Open Service Slots",
     introduction:
-      "Electrical searches range from immediate safety problems to planned panel, lighting, generator, and EV-charger installations. We separate those job types and measure the calls that become booked work.",
+      "Lead generation for electricians starts with the appointments you can keep. If the next panel estimate is three weeks away but a service van is free tomorrow, we can focus advertising on the repairs you can take now.",
     heading: "Campaigns Built Around Electrical Job Value",
     overview:
       "Urgent faults require fast call handling, while installation projects need stronger education and qualification. Treating them separately protects budget and scheduling capacity.",
@@ -171,7 +174,11 @@ export const INDUSTRY_CONTENT: Record<string, IndustryContent> = {
           "Control location and scheduling to avoid excessive travel for unsuitable jobs.",
       },
     ],
-    resources: [{ label: "Google Ads for electricians", href: "/google-ads-for-electricians" }],
+    resources: [
+      { label: "Electrician lead generation", href: "/electrician-lead-generation" },
+      { label: "Google Ads for electricians", href: "/google-ads-for-electricians" },
+      { label: "Local search for electricians", href: "/seo-for-electricians" },
+    ],
   },
   solar: {
     introduction:

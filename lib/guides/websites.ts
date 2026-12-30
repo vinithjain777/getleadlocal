@@ -261,9 +261,9 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
   {
     slug: "website-and-content-writing-for-small-business",
     keywords: ["website and content writing for small business"],
-    title: "Website and Content Writing for Small Business Service Pages",
+    title: "Website and Content Writing for Small Business Owners",
     description:
-      "Turn a short owner interview into service copy that answers buyer questions and helps a visitor request the right job.",
+      "See how a flooring estimate becomes a service page, from the interview to a sample headline, quote button and final owner review.",
     intro:
       "Website and content writing for small business owners starts with the questions your customers already ask. Tell us which jobs you take, what customers worry about, and how you quote. We can turn those answers into service pages for you to review.",
     sections: [
@@ -271,6 +271,20 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
         heading: "Interview the person who quotes the work",
         paragraphs: [
           "Ask which jobs they accept, which they decline, what affects the estimate, and what a customer should prepare. Get permission to use a real job photo and check the caption with the person who did the work. Write down the customer’s words for the problem.",
+        ],
+      },
+      {
+        heading: "What to do with the answer you get",
+        paragraphs: [
+          "Imagine asking an installer what customers get wrong about a flooring quote. She says, “Everyone tells me the room size. Almost nobody tells me there’s a piano in it.” That single detail changes the page.",
+          "Sample headline — “Get a flooring estimate that accounts for the furniture.” Underneath it, try “Tell us what’s in the room and what flooring is coming up. At the visit we’ll measure the space and confirm which items need a separate mover.” The form can ask about heavy items with an optional text field.",
+          "Ask the installer to read that draft aloud. If she never arranges movers, change the line to explain what the customer needs to arrange. Catching that detail before launch can save an awkward conversation on installation day.",
+        ],
+      },
+      {
+        heading: "What to request in a writing quote",
+        paragraphs: [
+          "Ask for one finished service page first. Agree who interviews the estimator, checks the details, selects photos, writes the search title and publishes the page. Ask how many review rounds the price covers. Approve that first page before commissioning the rest.",
         ],
       },
       {
@@ -301,6 +315,7 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
     related: [
       "/seo-checklist-for-local-small-business-websites",
       "/website-packages-for-small-business",
+      "/best-website-design-agencies-for-small-businesses",
     ],
   },
   {
@@ -462,12 +477,26 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
       "website designers for small business near me",
       "design websites for small business",
     ],
-    title: "Best Website Design Agencies for Small Businesses to Shortlist",
+    title: "Best Website Design Agencies for Small Businesses — A Buyer’s Test",
     description:
-      "Shortlist a local or remote website designer using a sample brief, account ownership questions, and a live enquiry demonstration.",
+      "Compare a local studio, a freelancer and an agency using one shop brief. See two sample layouts and the questions to ask before paying a deposit.",
     intro:
-      "Best website design agencies for small businesses often end up on a shortlist for different reasons. If you depend on estimates or appointments, ask each agency to show how a customer gets from a service page to your team. That’s a workflow we can include in your GetLeadLocal quote.",
+      "“Best website design agencies for small businesses” gives you a long list. Narrow it down with a five-minute test. Hand the designer your phone and ask them to find today’s opening hours, get directions and request a quote on a site they built. Watch where they hesitate.",
     sections: [
+      {
+        heading: "Who should get the first call?",
+        paragraphs: [
+          "For a single shop that changes its window displays every week, ask a local studio to quote on-site photography and training for your staff. For a brochure site with approved text and photos, a freelance designer who can show you the editing screen may be enough.",
+          "If a quote needs to reach different people by service area, ask an agency to demonstrate the routing. We sell that service at GetLeadLocal. Our Starter plan begins at $297 USD a month, or $3,564 over twelve months before extras. Ask for a separate price for custom routing before comparing it with a one-time build.",
+        ],
+      },
+      {
+        heading: "Send one brief to three designers",
+        paragraphs: [
+          "“We run a repair shop with a retail counter. Customers call to ask whether we’re open on Saturday, where to park and whether you can repair a bike bought elsewhere. Show me what you’d put at the top of the page. Then show me how I’d change the opening hours on a holiday weekend.”",
+          "If the answers arrive as three different prices, ask each bidder to mark photography, copy, hosting, edits and transfer costs as included or extra. A difference in price often comes down to who is doing the work after launch.",
+        ],
+      },
       {
         heading: "Ask for a walkthrough you can verify",
         paragraphs: [
@@ -499,7 +528,7 @@ const articles: Omit<MarketingGuide, "category" | "published" | "contactCta">[] 
           "Ask local business owners who built their sites, then verify the designer’s location, availability, and relevant work directly. If in-person work is essential, put that requirement in the brief.",
       },
     ],
-    related: ["/website-packages-for-small-business", "/website-redesign-for-small-business"],
+    related: ["/website-packages-for-small-business", "/website-redesign-for-small-business", "/website-and-content-writing-for-small-business", "/pricing"],
   },
   {
     slug: "small-business-website-design-for-lawn-care-tradesman-entrepreneurs",
@@ -549,6 +578,6 @@ export const WEBSITE_GUIDES: MarketingGuide[] = articles.map((article) => ({
   ...article,
   category: "websites",
   published: "2026-11-22",
-  updated: ["website-packages-for-small-business", "website-management-services-for-small-businesses", "website-redesign-for-small-business"].includes(article.slug) ? "2026-12-26" : "2026-11-26",
+  updated: ["best-website-design-agencies-for-small-businesses", "website-and-content-writing-for-small-business"].includes(article.slug) ? "2026-12-30" : ["website-packages-for-small-business", "website-management-services-for-small-businesses", "website-redesign-for-small-business"].includes(article.slug) ? "2026-12-26" : "2026-11-26",
   contactCta: "Discuss my website project",
 }));

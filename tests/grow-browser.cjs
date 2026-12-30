@@ -39,6 +39,14 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
         const fields = r.request().postDataJSON();
         assert(fields.access_key);
         assert.equal(fields.email, "test@example.com");
+        if (fields.form_type) {
+          assert.equal(fields.entry_path, "/facebook-ads-agency-for-plumbers");
+          assert.equal(fields.utm_source, "facebook");
+          assert.equal(fields.utm_campaign, "install");
+          assert.equal(fields.form_path, fields.form_type === "Hero Lead Capture" ? "/" : "/contact");
+          return r.fulfill({ headers, json: { success: true } });
+        }
+        assert.equal(fields.entry_path, "/grow");
         assert.equal(fields.utm_source, "instagram");
         assert.equal(fields.marketingConsent, "No");
         assert.equal(fields.marketingReadinessScore, "26/100");
@@ -222,6 +230,27 @@ if (process.env.GROW_LEAD_WEBHOOK_URL)
         "booking_button_clicked",
         "appointment_booked",
       ]);
+    }
+    await p.goto(base + "/facebook-ads-agency-for-plumbers?utm_source=facebook&utm_campaign=install", { waitUntil: "networkidle" });
+    await p.locator('main a[href*="calendly.com"]').first().click();
+    await p.locator("dialog[open]").frameLocator("iframe").getByText("Mock calendar").waitFor();
+    await p.locator("dialog[open]").getByText("Close").click();
+    assert.deepEqual(await p.evaluate(() => window.events), ["booking_button_clicked"]);
+    for (const path of ["/contact", "/"]) {
+      await p.goto(base + path, { waitUntil: "networkidle" });
+      const form = p.locator("form").filter({ has: p.locator('[name="email"]') }).first();
+      await form.locator('[name="name"]').fill("Test Owner");
+      await form.locator('[name="email"]').fill("test@example.com");
+      await form.locator('[name="phone"]').fill("2025550100");
+      if (path === "/contact") {
+        await form.locator('[name="business"]').fill("Test Plumbing");
+        await form.locator('[name="message"]').fill("Sample installation enquiry");
+      } else {
+        await form.locator('[name="service"]').selectOption({ index: 1 });
+      }
+      await form.locator('[type="submit"]').click();
+      await p.waitForFunction(() => window.events.includes("generate_lead"));
+      assert.deepEqual(await p.evaluate(() => window.events), ["generate_lead"]);
     }
     console.log("Errors", errors);
     assert.equal(errors.length, 0);

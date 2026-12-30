@@ -1,3 +1,4 @@
+import { attributionKeys } from "./lead-source";
 import { z } from "zod";
 
 export const questions = [
@@ -85,7 +86,6 @@ export const questions = [
   ],
 ] as const;
 export const currencies = ["USD", "GBP", "AUD"] as const;
-export const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 const line = z
   .string()
   .trim()
@@ -136,7 +136,7 @@ export const submissionSchema = z
       .length(7)
       .refine((a) => a.every((n, i) => n < (questions[i]?.[1].length ?? 0))),
     currency: z.enum(currencies),
-    attribution: z.partialRecord(z.enum(utmKeys), line),
+    attribution: z.partialRecord(z.enum(attributionKeys), line),
   })
   .strict();
 

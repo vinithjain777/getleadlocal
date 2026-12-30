@@ -1,4 +1,6 @@
 "use client";
+import { leadSource } from "@/lib/lead-source";
+import { track } from "@/app/grow/extras";
 import { WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms";
 
 import { useState } from "react";
@@ -53,6 +55,7 @@ export function LeadCaptureForm() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
+          ...leadSource(),
           name: data.name,
           phone: data.phone,
           email: data.email,
@@ -65,7 +68,8 @@ export function LeadCaptureForm() {
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success === true) {
+        track("generate_lead");
         setStatus("success");
       } else {
         throw new Error("Form submission failed");
@@ -180,7 +184,7 @@ export function LeadCaptureForm() {
 
         <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
           <ShieldCheck className="h-3.5 w-3.5 text-primary-500" />
-          No spam. No obligation.
+          We use your details and visit source to follow up on your request.
         </p>
       </form>
     </div>

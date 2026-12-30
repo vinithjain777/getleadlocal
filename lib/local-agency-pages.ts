@@ -1,3 +1,4 @@
+import { PLUMBING_SERVICES } from "./plumbing-services";
 import { SPECIALTY_SERVICES } from "./specialty-services";
 import { TRADE_MARKETING } from "./trade-marketing";
 import { LOCAL_TRADES } from "./local-trades";
@@ -18,10 +19,12 @@ export interface LocalAgencyPage {
   description: string;
   intro: string;
   action: string;
+  brief?: { label: string; headline: string; items: { question: string; answer: string }[] };
   sections: AgencySection[];
 }
 
 export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
+  ...PLUMBING_SERVICES,
   ...SPECIALTY_SERVICES,
   ...TRADE_MARKETING,
   ...LOCAL_TRADES,
@@ -76,16 +79,16 @@ export const LOCAL_AGENCY_PAGES: LocalAgencyPage[] = [
   },
   {
     slug: "electrician-lead-generation",
-    title: "Electrician Lead Generation for Your Service Area",
-    description: "Discuss a lead generation plan for electrical contractors, from local searches to booked estimates.",
+    title: "Electrician Lead Generation for Repairs and Panel Upgrades",
+    description: "Compare calls for electrical repairs with panel upgrades. Plan ads around your travel area, estimator availability and booked jobs.",
     intro: "Electrician lead generation should help your office hear from customers who need the work your electricians can perform. GetLeadLocal can plan marketing around your service area, available appointments, and preferred electrical jobs.",
     action: "Discuss electrical enquiries",
     sections: [
       { heading: "Select the work your team wants", copy: "Tell us whether you want residential service calls, panel upgrades, commercial work, or another service. Share the towns you cover and any requirements your office uses to qualify a job." },
-      { heading: "Give customers the right information", copy: "We can review your service pages for clear descriptions, real project photographs you have permission to use, and a way to request an estimate. Confirm the scope and pricing directly with each customer." },
+      { heading: "What should the office ask about an EV charger?", copy: "Try asking whether the customer already has the charger, where they park and who can approve work at the property. A tenant waiting for permission needs a different next step from an owner with a vehicle arriving Friday. Leave technical checks to the electrician." },
       { heading: "Reach people searching locally", copy: "A Google Ads test can focus on selected services and staffed hours. You approve the media budget, and we review search terms and calls that do not match the work you accept.", link: { href: "/google-ads-for-electricians", label: "Explore Google Ads for electricians" } },
       { heading: "Route enquiries to the right person", copy: "Choose who receives calls and forms, and what they need to know before booking. A panel upgrade estimate may need a property visit while a small repair may be scheduled by dispatch." },
-      { heading: "Track jobs after the first call", copy: "Record the enquiry source, service, location, estimate, and outcome. Compare suitable bookings and completed work after allowing customers time to decide." },
+      { heading: "Track jobs after the first call", copy: "A sample week might show eight repair visits completed and four panel estimates still open. Compare repair revenue now. Set a reminder to check the panel decisions next month. Counting all four as losses on Friday would make the repair campaign look better than it is." },
       { heading: "Agree on your plan", copy: "Share your current website and the jobs you want to grow. We will discuss the work, fees, advertising spend, and responsibilities before you decide.", link: { href: "/contact", label: "Contact GetLeadLocal" } },
     ],
   },

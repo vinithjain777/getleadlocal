@@ -55,6 +55,20 @@ export function LocalAgencyLanding({ page }: { page: LocalAgencyPage }) {
           </nav>
         </div>
         <div className="max-w-4xl mx-auto">
+          {page.brief && (
+            <aside className="mb-10 rounded-2xl bg-white border-2 border-navy-900 p-5 md:p-8" aria-label={page.brief.label}>
+              <p className="text-sm font-bold uppercase tracking-wide">{page.brief.label}</p>
+              <h2 className="my-4 text-2xl font-bold">{page.brief.headline}</h2>
+              <dl>
+                {page.brief.items.map(({ question, answer }) => (
+                  <div key={question} className="grid sm:grid-cols-2 gap-1 sm:gap-6 border-t py-3">
+                    <dt className="font-semibold">{question}</dt>
+                    <dd>{answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          )}
           {page.sections.map(({ heading, copy, link }, index) => (
             <section key={heading} id={"step-" + (index + 1)}
               className="scroll-mt-24 border-t border-current py-8 sm:flex gap-6">

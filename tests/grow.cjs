@@ -8,7 +8,7 @@ function load(path) {
   }).outputText;
   const exports = {};
   new Function("require", "exports", js)(
-    (id) => (id === "@/lib/grow" ? model : require(id)),
+    (id) => (id === "@/lib/grow" ? model : id === "./lead-source" ? load("lib/lead-source.ts") : require(id)),
     exports
   );
   return exports;
@@ -56,6 +56,8 @@ const input = {
     utm_medium: "reel",
     utm_campaign: "plumbing",
     utm_content: "example",
+    entry_path: "/plumbing-marketing-agency",
+    form_path: "/grow",
   },
   answers: [0, 2, 2, 0, 3, 2, 1],
 };

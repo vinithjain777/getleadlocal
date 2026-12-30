@@ -1,3 +1,4 @@
+import { SiteBookings } from "@/app/grow/extras";
 import { SiteChrome } from "@/components/site-chrome";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
         </SiteChrome>
         <main>{children}</main>
+        <SiteBookings />
         <SiteChrome>
           <Footer />
           <StickyMobileCTA />

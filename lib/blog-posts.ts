@@ -1,3 +1,4 @@
+import { PLUMBING_GUIDES } from "./plumbing-guides";
 import { BUYER_GUIDES } from "./buyer-guides";
 import { OWNER_GUIDES } from "./owner-guides";
 import { CONTRACTOR_ARTICLES } from "./contractor-articles";
@@ -30,6 +31,7 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...PLUMBING_GUIDES,
   ...BUYER_GUIDES,
   ...OWNER_GUIDES,
   ...CONTRACTOR_ARTICLES,
@@ -497,11 +499,11 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 8,
-    title: "Facebook Ads for Plumbers That Bring in Estimate Requests",
+    title: "Facebook Ads for Plumbers With Sample Ads and Job Costs",
     category: "Plumbing Marketing",
     author: "GetLeadLocal",
     date: "Oct 10, 2026",
-    updated: "2026-12-28",
+    updated: "2026-12-30",
     callLabel: "Plan my plumbing ad campaign",
     readTime: "5 min read",
     description:
@@ -515,6 +517,13 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Here is a sample ad for a shop with two open installation dates. ?Thinking about replacing your water heater before winter? Our team has two estimate openings in Westfield this Thursday. Tell us your ZIP code and tank size if known. We?ll call to confirm a time and explain what the estimate covers.?",
           "Use the dates and neighborhoods your crew can actually cover. Pair the message with a photo you have permission to use from a comparable job. Remove the availability claim once the openings fill.",
+        ],
+      },
+      {
+        heading: "When the same ad brings in repair requests",
+        paragraphs: [
+          "Read the first line without looking at the photo. “Water heater giving you trouble?” could describe a repair or a replacement. Try a second version that opens with “Getting quotes for a new water heater?” Keep the town, photo and offer the same.",
+          "Ask dispatch to mark each request as repair, replacement or undecided. If the second ad gets half as many replies but more attended replacement estimates at the same spend, it did the job. Keep checking through installation so a week of estimates doesn’t get mistaken for a week of sales.",
         ],
       },
       {
@@ -603,9 +612,9 @@ export const BLOG_POSTS: BlogPost[] = [
           "Build a complete lead system across local search, referrals, advertising, and follow-up.",
       },
       {
-        label: "Meta Ads management",
-        href: "/services/meta-ads",
-        description: "See the wider GetLeadLocal approach to Facebook and Instagram advertising.",
+        label: "Hire a Facebook ads agency for plumbers",
+        href: "/facebook-ads-agency-for-plumbers",
+        description: "Review an installation campaign brief, fees and what dispatch receives.",
       },
       {
         label: "Google Ads for plumbers",
@@ -947,9 +956,10 @@ export function articleDate(date: string) {
 
 // Editorial picks by stable post ID. New articles cannot displace trade-specific links.
 const relatedIds: Record<number, number[]> = {
+  45: [41, 7, 26], 46: [8, 32, 10],
   1: [7, 8, 26], 2: [10, 12, 13], 3: [9, 26, 15],
   4: [25, 6, 5], 5: [21, 4, 25], 6: [4, 25, 5],
-  7: [1, 8, 35], 8: [44, 32, 7], 9: [3, 12, 27],
+  7: [1, 8, 35], 8: [46, 44, 32], 9: [3, 12, 27],
   10: [2, 24, 25], 11: [18, 25, 13], 12: [13, 27, 15],
   13: [12, 23, 2], 14: [30, 25, 23], 15: [41, 42, 36],
   16: [27, 12, 25], 17: [22, 25, 4], 18: [13, 23, 15],
@@ -959,7 +969,7 @@ const relatedIds: Record<number, number[]> = {
   31: [12, 13, 27], 32: [26, 3, 15], 33: [30, 29, 24],
   34: [5, 28, 26], 35: [7, 1, 12],
   36: [38, 41, 42], 37: [39, 29, 41], 38: [24, 37, 40],
-  39: [37, 38, 43], 40: [24, 38, 41], 41: [15, 26, 32],
+  39: [37, 38, 43], 40: [24, 38, 41], 41: [45, 26, 32],
   42: [36, 41, 29], 43: [39, 41, 30], 44: [8, 32, 29],
   25: [29, 18, 20], 26: [15, 27, 3], 27: [12, 26, 3],
 };

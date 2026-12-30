@@ -1,4 +1,5 @@
 "use client";
+import { leadSource } from "@/lib/lead-source";
 import { WEB3FORMS_ACCESS_KEY } from "@/lib/web3forms";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -36,7 +37,6 @@ import {
   currencies,
   maxima,
   questions,
-  utmKeys,
   type Submission,
 } from "@/lib/grow";
 import { Calendar, Library, track } from "./extras";
@@ -219,18 +219,7 @@ export default function Assessment() {
   useEffect(() => {
     if (viewed.current) return;
     viewed.current = true;
-    const params = new URLSearchParams(location.search);
-    for (const key of utmKeys)
-      attribution.current[key] = (params.get(key) || "")
-        .replace(/[<>\r\n]/g, "")
-        .trim()
-        .slice(0, 120);
-    if (
-      !attribution.current.utm_source &&
-      document.referrer &&
-      /(^|\.)instagram\.com$/.test(new URL(document.referrer).hostname)
-    )
-      attribution.current.utm_source = "instagram";
+    attribution.current = leadSource();
     track("grow_page_view");
   }, []);
   useEffect(() => {

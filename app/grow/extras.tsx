@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -10,6 +10,8 @@ import {
   Lightbulb,
   CalendarDays,
 } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { leadSource, trackingAllowed } from "@/lib/lead-source";
 import { CALENDLY_URL } from "@/lib/constants";
 
 type EventName =
@@ -24,11 +26,7 @@ type EventName =
   | "appointment_booked"
   | "resource_downloaded";
 export function track(event: EventName, step?: number) {
-  if (
-    navigator.doNotTrack === "1" ||
-    (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
-  )
-    return;
+  if (!trackingAllowed()) return;
   // Only fixed event names and question numbers go to the Clarity queue.
   const { clarity } = window as Window & { clarity?: (action: "event", name: string) => void };
   const milestone = step ? "assessment_step_" + step + "_completed" : event;
@@ -42,7 +40,23 @@ export function track(event: EventName, step?: number) {
   );
 }
 
-export function Calendar({ sticky = false, linkLabel }: { sticky?: boolean; linkLabel?: string }) {
+export function SiteBookings() {
+  const pathname = usePathname();
+  useEffect(() => {
+    leadSource();
+  }, [pathname]);
+  return pathname === "/grow" ? null : <Calendar globalLinks key={pathname} />;
+}
+
+export function Calendar({
+  sticky = false,
+  linkLabel,
+  globalLinks = false,
+}: {
+  sticky?: boolean;
+  linkLabel?: string;
+  globalLinks?: boolean;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [open, setOpen] = useState(false);
@@ -68,14 +82,40 @@ export function Calendar({ sticky = false, linkLabel }: { sticky?: boolean; link
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
   }, [open]);
-  const launch = () => {
+  const launch = useCallback(() => {
     track("booking_button_clicked");
     setOpen(true);
     dialog.current?.showModal();
-  };
+  }, []);
+  useEffect(() => {
+    if (!globalLinks) return;
+    const handleBooking = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey ||
+        event.shiftKey
+      )
+        return;
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (
+        !link ||
+        link.href !== CALENDLY_URL ||
+        link.closest("dialog") ||
+        !dialog.current?.showModal
+      )
+        return;
+      event.preventDefault();
+      launch();
+    };
+    document.addEventListener("click", handleBooking);
+    return () => document.removeEventListener("click", handleBooking);
+  }, [globalLinks, launch]);
   return (
     <>
-      {linkLabel ? (
+      {globalLinks ? null : linkLabel ? (
         <a
           href={CALENDLY_URL}
           aria-haspopup="dialog"
